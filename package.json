@@ -1,0 +1,17 @@
+{
+  "name": "sivaspyro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Siva's Pyro Paradise storefront, admin panel, and MongoDB Atlas API",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seed/runSeed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^6.9.16"
+  }
+}

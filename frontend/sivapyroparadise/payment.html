@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Siva's Pyro Paradise Payment</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff6a00,#ffb347);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:30px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+background:white;
+border-radius:20px;
+padding:40px;
+width:100%;
+max-width:560px;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+animation:fadeIn 1s ease;
+position:relative;
+}
+
+/* CLOSE BUTTON */
+
+.close-btn{
+position:absolute;
+top:15px;
+right:15px;
+background:#ff4d4d;
+color:white;
+border:none;
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+font-size:18px;
+transition:0.3s;
+}
+
+.close-btn:hover{
+transform:rotate(90deg) scale(1.1);
+background:#e60000;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.header h1{
+color:#ff6a00;
+font-size:32px;
+}
+
+.header p{
+color:#666;
+margin-top:5px;
+}
+
+/* GRID LAYOUT */
+
+.payment-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:20px;
+align-items:center;
+}
+
+/* PAYMENT DETAILS */
+
+.payment-details{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.payment-card{
+background:#f5f5f5;
+padding:18px;
+border-radius:12px;
+transition:0.3s;
+}
+
+.payment-card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.payment-card i{
+color:#ff6a00;
+margin-right:10px;
+}
+
+.label{
+font-size:14px;
+color:#666;
+}
+
+.value{
+font-size:18px;
+font-weight:bold;
+margin-top:4px;
+}
+
+.copy-btn{
+margin-top:10px;
+padding:7px 14px;
+border:none;
+background:#ff6a00;
+color:white;
+border-radius:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.copy-btn:hover{
+background:#e35c00;
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+margin-top:30px;
+color:#777;
+font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.container{
+padding:25px;
+}
+
+.payment-grid{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.header h1{
+font-size:26px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="close-btn" onclick="goHome()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+<div class="header">
+<h1>🔥 Siva's Pyro Paradise</h1>
+<p id="paymentOrderBanner">Secure Online Payment</p>
+</div>
+
+<div class="payment-grid">
+
+<div class="payment-details">
+
+<div class="payment-card">
+<div class="label"><i class="fa-solid fa-qrcode"></i>UPI ID</div>
+<div class="value" id="upi">sivapyro@upi</div>
+<button class="copy-btn" onclick="copyUPI()">Copy</button>
+</div>
+
+<div class="payment-card">
+<div class="label"><i class="fa-brands fa-google-pay"></i>Google Pay</div>
+<div class="value">+91 96559 82583</div>
+</div>
+
+<div class="payment-card">
+<div class="label"><i class="fa-solid fa-mobile-screen"></i>PhonePe / Paytm</div>
+<div class="value">+91 63791 03683</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+💥 After payment send screenshot to confirm your cracker order
+<div id="backToConfirmWrap" style="margin-top:16px;">
+  <a id="backToConfirmLink" href="./orderedsuccessfully.html" style="display:inline-block;padding:10px 18px;border-radius:20px;background:#1c140d;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">← View Order Confirmation &amp; Status</a>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function copyUPI(){
+let text=document.getElementById("upi").innerText;
+navigator.clipboard.writeText(text);
+alert("UPI ID Copied!");
+}
+
+function goHome(){
+window.location.href="index.html";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  try {
+    const info = JSON.parse(
+      sessionStorage.getItem("lastOrderInfo") ||
+        localStorage.getItem("spp_last_order_v1") ||
+        "null"
+    );
+    const params = new URLSearchParams(window.location.search);
+    const ordNo = params.get("order") || (info && info.orderNumber);
+    if (ordNo) {
+      const amtText =
+        info && info.totalAmount != null
+          ? ` · Payable: ₹${String(info.totalAmount).replace(/[^\d.]/g, "")}`
+          : "";
+      document.getElementById("paymentOrderBanner").textContent =
+        `Order #${ordNo}${amtText}`;
+      document.getElementById("backToConfirmLink").href =
+        `./orderedsuccessfully.html?order=${encodeURIComponent(ordNo)}`;
+    }
+  } catch {}
+});
+
+</script>
+
+</body>
+</html>

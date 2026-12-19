@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siva's Pyro Paradise — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./assets/css/admin.css?v=3.2.1" />
+</head>
+
+<body>
+  <!-- ================= ADMIN LOGIN SCREEN ================= -->
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="./assets/img/new logo.png" alt="Siva's Pyro Paradise" class="login-logo" />
+        <span class="login-pill">ADMIN PANEL</span>
+        <h1>Store Management Login</h1>
+        <p>Sign in to manage orders, categories, cracker types, products, enquiries, and festive offers.</p>
+      </div>
+
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div id="loginAtlasBanner" class="form-alert hidden" role="status"></div>
+        <div id="loginError" class="form-alert hidden" role="alert"></div>
+
+        <div class="field-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter admin username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter admin password" required />
+            <button type="button" id="togglePasswordBtn" class="toggle-pwd-btn" aria-label="Toggle password visibility">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block">
+          Sign In to Admin Panel
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <div>
+          Username: <code id="hintUsername">admin</code> &nbsp;|&nbsp; Password:
+          <code>sivapyro2026</code>
+        </div>
+        <a href="./ordernow.html" class="back-store-link">← Back to Order Now Page</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN WORKSPACE ================= -->
+  <div id="adminShell" class="admin-shell hidden">
+    <!-- Top Espresso Bar -->
+    <header class="admin-top-bar">
+      <div class="top-bar-inner">
+        <div class="top-brand">
+          <img src="./assets/img/footerlogo.png" alt="Siva's Pyro Paradise" class="top-brand-logo" />
+          <span class="top-brand-tag">Admin Panel</span>
+          <span id="atlasStatusPill" class="atlas-status-pill">Checking Atlas...</span>
+        </div>
+
+        <div class="top-bar-actions">
+          <button type="button" id="topNewOrderBtn" class="top-bar-btn">
+            + New Order
+          </button>
+          <button type="button" id="topExportHtmlBtn" class="top-bar-btn">
+            Export HTML
+          </button>
+          <button type="button" id="topSettingsBtn" class="top-bar-btn">
+            Settings &amp; Backup
+          </button>
+          <a href="./ordernow.html" target="_blank" rel="noopener" class="top-bar-btn">
+            Storefront ↗
+          </a>
+          <button type="button" id="logoutBtn" class="top-bar-btn logout">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Container -->
+    <main class="admin-container">
+      <!-- Horizontal Tab Navigation -->
+      <nav class="admin-tabs" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="orders">
+          <span>📦</span> Orders (MongoDB)
+        </button>
+        <button type="button" class="tab-btn" data-tab="categories">
+          <span>📁</span> Categories
+        </button>
+        <button type="button" class="tab-btn" data-tab="types">
+          <span>🏷️</span> Cracker Types
+        </button>
+        <button type="button" class="tab-btn" data-tab="products">
+          Products
+        </button>
+        <button type="button" class="tab-btn" data-tab="enquiries">
+          Enquiries
+        </button>
+        <button type="button" class="tab-btn" data-tab="newsletter">
+          Newsletter
+        </button>
+        <button type="button" class="tab-btn" data-tab="offers">
+          <span>💥</span> Offers
+        </button>
+        <button type="button" class="tab-btn" data-tab="news">
+          <span>📰</span> News Ticker
+        </button>
+      </nav>
+
+      <!-- ========== TAB 1: ORDERS ========== -->
+      <section id="tab-orders" class="tab-panel active">
+        <div class="orders-kpi-grid">
+          <article class="stat-card">
+            <div class="stat-label">TOTAL ORDERS</div>
+            <div class="stat-value dark" id="statTotalOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">TOTAL REVENUE</div>
+            <div class="stat-value gold" id="statTotalRevenue">₹0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">PENDING ORDERS</div>
+            <div class="stat-value orange" id="statPendingOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">CONFIRMED ORDERS</div>
+            <div class="stat-value blue" id="statConfirmedOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">PROCESSING ORDERS</div>
+            <div class="stat-value purple" id="statProcessingOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">DELIVERED ORDERS</div>
+            <div class="stat-value green" id="statDeliveredOrders">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">CANCELLED ORDERS</div>
+            <div class="stat-value red" id="statCancelledOrders">0</div>
+          </article>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="orderSearch" class="ctrl-input"
+              placeholder="Search by Order #, Customer Name, or Mobile..." />
+            <select id="orderStatusFilter" class="ctrl-select" aria-label="Filter orders by status">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Processing">Processing</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="orderDateFilter" class="ctrl-select" aria-label="Filter orders by date">
+              <option value="ALL">All Dates</option>
+              <option value="TODAY">Today</option>
+              <option value="WEEK">Last 7 Days</option>
+              <option value="MONTH">This Month</option>
+            </select>
+            <button type="button" id="refreshOrdersBtn" class="btn btn-gold">
+              ↻ Refresh Orders
+            </button>
+            <button type="button" id="clearOrdersBtn" class="btn btn-danger">
+              Clear All Orders
+            </button>
+          </div>
+          <div class="toolbar-count" id="ordersCountLabel">0 of 0 orders</div>
+        </div>
+
+        <div id="ordersList" class="orders-stack"></div>
+      </section>
+
+      <!-- ========== TAB 2: CATEGORIES ========== -->
+      <section id="tab-categories" class="tab-panel">
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="categorySearch" class="ctrl-input wide"
+              placeholder="Search categories by name or slug..." />
+            <button type="button" id="addCategoryBtn" class="btn btn-gold">
+              + Add Category
+            </button>
+            <button type="button" id="refreshCategoriesBtn" class="btn btn-outline">
+              ↻ Refresh Categories
+            </button>
+          </div>
+          <div class="toolbar-count" id="categoriesCountLabel">0 of 0 categories</div>
+        </div>
+
+        <div id="categoriesGrid" class="cards-3col"></div>
+      </section>
+
+      <!-- ========== TAB 3: CRACKER TYPES ========== -->
+      <section id="tab-types" class="tab-panel">
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="typeSearch" class="ctrl-input wide"
+              placeholder="Search cracker types by name or slug..." />
+            <select id="typeCategoryFilter" class="ctrl-select" aria-label="Filter cracker types by category">
+              <option value="ALL">All Categories</option>
+            </select>
+            <button type="button" id="addTypeBtn" class="btn btn-gold">
+              + Add Cracker Type
+            </button>
+            <button type="button" id="refreshTypesBtn" class="btn btn-outline">
+              ↻ Refresh Types
+            </button>
+          </div>
+          <div class="toolbar-count" id="typesCountLabel">0 of 0 cracker types</div>
+        </div>
+
+        <div id="typesGrid" class="cards-3col"></div>
+      </section>
+
+      <!-- ========== TAB 4: PRODUCTS ========== -->
+      <section id="tab-products" class="tab-panel">
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="productSearch" class="ctrl-input" placeholder="Search crackers by name or code..." />
+            <select id="productCategoryFilter" class="ctrl-select" aria-label="Filter products by category">
+              <option value="ALL">All Categories</option>
+            </select>
+            <select id="productTypeFilter" class="ctrl-select" aria-label="Filter products by type">
+              <option value="ALL">All Types</option>
+            </select>
+            <button type="button" id="addProductBtn" class="btn btn-gold">
+              + Add Cracker
+            </button>
+            <button type="button" id="deleteAllProductsBtn" class="btn btn-danger">
+              Delete All Products
+            </button>
+          </div>
+          <div class="toolbar-count" id="productsCountLabel">0 of 0 products</div>
+        </div>
+
+        <div id="productsGrid" class="products-cards-grid"></div>
+      </section>
+
+      <!-- ========== TAB 5: ENQUIRIES ========== -->
+      <section id="tab-enquiries" class="tab-panel">
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <select id="enquiryTypeFilter" class="ctrl-select" aria-label="Filter enquiries by type">
+              <option value="ALL">All Enquiries</option>
+              <option value="CART_ORDER">CART_ORDER</option>
+              <option value="BULK_ENQUIRY">BULK_ENQUIRY</option>
+              <option value="CONTACT">CONTACT</option>
+            </select>
+            <button type="button" id="addEnquiryBtn" class="btn btn-gold">
+              + Add Enquiry
+            </button>
+            <button type="button" id="clearEnquiriesBtn" class="btn btn-danger">
+              Clear All Enquiries
+            </button>
+          </div>
+          <div class="toolbar-count" id="enquiriesCountLabel">0 enquiries</div>
+        </div>
+
+        <div id="enquiriesList" class="stacked-cards"></div>
+      </section>
+
+      <!-- ========== TAB 6: NEWSLETTER ========== -->
+      <section id="tab-newsletter" class="tab-panel">
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="newsletterSearch" class="ctrl-input wide"
+              placeholder="Search subscribers by email..." />
+            <button type="button" id="addSubscriberBtn" class="btn btn-gold">
+              + Add Subscriber
+            </button>
+            <button type="button" id="exportNewsletterCsvBtn" class="btn btn-outline">
+              Export CSV
+            </button>
+            <button type="button" id="clearNewsletterBtn" class="btn btn-danger">
+              Clear All
+            </button>
+          </div>
+          <div class="toolbar-count" id="newsletterCountLabel">0 subscribers</div>
+        </div>
+
+        <div id="newsletterList" class="stacked-cards"></div>
+      </section>
+
+      <!-- ========== TAB 7: OFFERS ========== -->
+      <section id="tab-offers" class="tab-panel">
+        <div class="offers-header">
+          <h2><span>💥</span> Storewide Festive Offer Management</h2>
+          <p>
+            Set a global discount percentage across all firecrackers on the customer storefront.
+            When active, original prices will be struck out, the discounted offer price is
+            calculated automatically, and an attractive <strong>percentage off</strong> green pill
+            badge appears in the top-left of every product card.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <form id="offerForm" class="offer-panel">
+            <h3><span>⚙️</span> Offer Configuration</h3>
+
+            <label class="offer-toggle-box">
+              <input type="checkbox" id="offerEnabled" />
+              <div>
+                <strong>Enable Storewide Festive Discount</strong>
+                <span>
+                  When enabled, the discount applies immediately to all products in the catalog
+                  and checkout.
+                </span>
+              </div>
+            </label>
+
+            <div class="field-group">
+              <label for="offerPercent">Discount Percentage (%) *</label>
+              <div class="percent-input-row">
+                <input type="number" id="offerPercent" min="1" max="95" value="80" required />
+                <span class="percent-suffix">% OFF</span>
+              </div>
+            </div>
+
+            <div class="preset-pills" id="offerPresetPills">
+              <button type="button" class="preset-pill" data-pct="50">50% OFF</button>
+              <button type="button" class="preset-pill" data-pct="60">60% OFF</button>
+              <button type="button" class="preset-pill" data-pct="70">70% OFF</button>
+              <button type="button" class="preset-pill" data-pct="75">75% OFF</button>
+              <button type="button" class="preset-pill" data-pct="80">80% OFF</button>
+              <button type="button" class="preset-pill" data-pct="85">85% OFF</button>
+              <button type="button" class="preset-pill" data-pct="90">90% OFF</button>
+            </div>
+
+            <div class="field-group">
+              <label for="offerBanner">Offer Announcement Banner / Tagline</label>
+              <input type="text" id="offerBanner"
+                placeholder="💥 Diwali Mega Bumper Sale: Flat 80% OFF on all crackers!" />
+              <small class="field-help">
+                Shown in the top announcement bar on the storefront to attract customers.
+              </small>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-block btn-lg">
+              💾 Save &amp; Apply Offer to Storefront
+            </button>
+          </form>
+
+          <div class="offer-panel">
+            <h3><span>👁️</span> Live Customer Card Preview</h3>
+            <p class="preview-sub">
+              This is exactly how cracker products will display to customers on the website:
+            </p>
+
+            <div class="offer-preview-stage">
+              <div class="offer-live-card">
+                <div class="offer-live-media">
+                  <span id="offerPrevBadge" class="offer-green-pill">80% off</span>
+                  <img id="offerPrevImg" src="./assets/crackers/flowerpots big.jpeg" alt="Cracker Preview" />
+                </div>
+                <div class="offer-live-body">
+                  <div id="offerPrevTitle" class="offer-live-title">Flower Pots Big</div>
+                  <div id="offerPrevMeta" class="offer-live-meta">10 Box · Flower Pots / Anaar</div>
+                  <div class="offer-live-prices">
+                    <span id="offerPrevPrice" class="offer-new-price">₹52</span>
+                    <s id="offerPrevMrp" class="offer-old-price">₹260</s>
+                  </div>
+                  <div id="offerPrevSave" class="offer-save-note">
+                    Customer Saves ₹208 (80% OFF)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TAB 8: NEWS TICKER ========== -->
+      <section id="tab-news" class="tab-panel">
+        <div class="offers-header">
+          <h2><span>📰</span> Website Running News Cards</h2>
+          <p>
+            Create and manage news cards that scroll automatically as running text across all
+            public website pages. Active cards are synced live via MongoDB Atlas.
+          </p>
+        </div>
+
+        <div class="news-preview-box">
+          <div class="news-preview-head">
+            <span>👁️ Live Website Running Text Preview</span>
+            <span id="newsPreviewCount" class="slug-pill">0 live</span>
+          </div>
+          <div id="newsTickerPreview" class="news-preview-strip"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="toolbar-controls">
+            <input type="text" id="newsSearch" class="ctrl-input wide"
+              placeholder="Search news cards by badge, title, or text..." />
+            <select id="newsStatusFilter" class="ctrl-select" aria-label="Filter news cards by status">
+              <option value="ALL">All News Cards</option>
+              <option value="ACTIVE">Live on Website</option>
+              <option value="HIDDEN">Hidden</option>
+            </select>
+            <button type="button" id="addNewsBtn" class="btn btn-gold">
+              + Add News Card
+            </button>
+            <button type="button" id="refreshNewsBtn" class="btn btn-outline">
+              ↻ Refresh News
+            </button>
+          </div>
+          <div class="toolbar-count" id="newsCountLabel">0 of 0 news cards</div>
+        </div>
+
+        <div id="newsGrid" class="cards-3col"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MODAL: VIEW ORDER / INVOICE ================= -->
+  <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header no-print">
+        <h3 id="orderModalTitle">Order Details</h3>
+        <button type="button" class="modal-close" data-close="orderModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="printableInvoice" class="invoice-sheet"></div>
+
+        <div class="modal-form-row no-print">
+          <div class="field-group">
+            <label for="orderDetailStatus">Order Status</label>
+            <select id="orderDetailStatus">
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Processing">Processing</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="orderDetailPayment">Payment Status</label>
+            <select id="orderDetailPayment">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Failed">Failed</option>
+            </select>
+          </div>
+          <div class="field-group grow">
+            <label for="orderDetailNote">Dispatch / Admin Note</label>
+            <input type="text" id="orderDetailNote" placeholder="LR number or packing note..." />
+          </div>
+        </div>
+
+        <div class="modal-footer no-print">
+          <button type="button" id="deleteSingleOrderBtn" class="btn btn-danger">
+            Delete Order
+          </button>
+          <button type="button" id="printInvoiceBtn" class="btn btn-outline">
+            🖨️ Print Invoice
+          </button>
+          <button type="button" id="saveOrderBtn" class="btn btn-gold">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT CATEGORY ================= -->
+  <div id="categoryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">Add Category</h3>
+        <button type="button" class="modal-close" data-close="categoryModal">✕</button>
+      </div>
+      <form id="categoryForm" class="modal-body">
+        <input type="hidden" id="catId" />
+        <div class="field-group">
+          <label for="catName">Category Name *</label>
+          <input type="text" id="catName" placeholder="e.g. Aerial Fireworks" required />
+        </div>
+        <div class="field-group">
+          <label for="catSlug">Slug *</label>
+          <input type="text" id="catSlug" placeholder="e.g. aerial" required />
+        </div>
+        <div class="field-group">
+          <label for="catDesc">Description</label>
+          <textarea id="catDesc" rows="3" placeholder="Short description..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="categoryModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT CRACKER TYPE ================= -->
+  <div id="typeModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="typeModalTitle">Add Cracker Type</h3>
+        <button type="button" class="modal-close" data-close="typeModal">✕</button>
+      </div>
+      <form id="typeForm" class="modal-body">
+        <input type="hidden" id="typeId" />
+        <div class="field-group">
+          <label for="typeName">Cracker Type Name *</label>
+          <input type="text" id="typeName" placeholder="e.g. Flower Pots / Anaar, Sky Shots" required />
+        </div>
+        <div class="field-group">
+          <label for="typeSlug">Type Slug *</label>
+          <input type="text" id="typeSlug" placeholder="e.g. flowerpots, skyshots" required />
+        </div>
+        <div class="field-group">
+          <label for="typeCategoryId">Parent Category *</label>
+          <select id="typeCategoryId" required>
+            <option value="">Select Category</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="typeDesc">Description / Effect Details (optional)</label>
+          <textarea id="typeDesc" rows="3" placeholder="Description of visual and sound effects..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="typeModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Cracker Type</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT CRACKER PRODUCT ================= -->
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-cracker">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Cracker</h3>
+        <button type="button" class="modal-close" data-close="productModal">✕</button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <input type="hidden" id="prodId" />
+        <input type="hidden" id="prodImage" value="./assets/crackers/1.webp" />
+
+        <div class="field-group">
+          <label for="prodCode">Cracker Code (unique, e.g. CRK-001, SK-101)</label>
+          <input type="text" id="prodCode" placeholder="e.g. CRK-001" required />
+        </div>
+
+        <div class="field-group">
+          <label for="prodName">Cracker Name</label>
+          <input type="text" id="prodName" placeholder="e.g. 10cm Electric Sparklers, Flower Pots Special" required />
+        </div>
+
+        <div class="field-group">
+          <label for="prodCategoryId">Category</label>
+          <select id="prodCategoryId" required></select>
+        </div>
+
+        <div class="field-group">
+          <label for="prodTypeId">Cracker Type</label>
+          <select id="prodTypeId" required></select>
+        </div>
+
+        <div class="cracker-price-row">
+          <div class="field-group">
+            <label for="prodMrp">MRP (Original Price ₹) *</label>
+            <input type="number" id="prodMrp" min="1" placeholder="e.g. 1000" required />
+          </div>
+          <div class="field-group">
+            <label for="prodPrice">Offer Price (Selling ₹) *</label>
+            <input type="number" id="prodPrice" min="1" placeholder="e.g. 750" required />
+          </div>
+          <div class="field-group">
+            <label>Discount</label>
+            <div id="prodDiscountBox" class="cracker-discount-box">0% OFF</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="prodPer">Pieces / Packing (optional)</label>
+          <input type="text" id="prodPer" placeholder="e.g. 1 Box (10 Pcs), 1 Packet" />
+        </div>
+
+        <div class="field-group">
+          <label for="prodTag">Badge (optional, e.g. Bestseller, New Arrival)</label>
+          <input type="text" id="prodTag" placeholder="e.g. Bestseller, New Arrival" />
+        </div>
+
+        <div class="field-group">
+          <label for="prodDesc">Description &amp; Visual Effects</label>
+          <textarea id="prodDesc" rows="3"
+            placeholder="Describe spark colors, sound, duration, safety instructions..."></textarea>
+        </div>
+
+        <label class="checkbox-inline-row">
+          <input type="checkbox" id="prodVisible" checked />
+          <span>Visible on the public site</span>
+        </label>
+
+        <div class="field-group">
+          <label for="prodImageFile">Cracker Image (JPG/PNG/WEBP, upload to replace)</label>
+          <div class="file-upload-box">
+            <input type="file" id="prodImageFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+          </div>
+          <div id="prodImagePreviewRow" class="img-current-row hidden">
+            <img id="prodImagePreview" src="./assets/crackers/1.webp" alt="Current cracker" />
+            <span id="prodImageName">1.webp</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="productModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Cracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CREATE MANUAL ORDER ================= -->
+  <div id="createOrderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Create Order</h3>
+        <button type="button" class="modal-close" data-close="createOrderModal">✕</button>
+      </div>
+      <form id="createOrderForm" class="modal-body">
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="ordCustName">Customer Name *</label>
+            <input type="text" id="ordCustName" required />
+          </div>
+          <div class="field-group">
+            <label for="ordCustMobile">Mobile *</label>
+            <input type="tel" id="ordCustMobile" pattern="[0-9]{10}" placeholder="9876543210" required />
+          </div>
+          <div class="field-group">
+            <label for="ordStatus">Order Status</label>
+            <select id="ordStatus">
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="ordCustAddress">Address *</label>
+            <input type="text" id="ordCustAddress" required />
+          </div>
+          <div class="field-group">
+            <label for="ordCustCity">City / State *</label>
+            <input type="text" id="ordCustCity" value="Tamil Nadu" required />
+          </div>
+          <div class="field-group">
+            <label for="ordCustPincode">PIN Code *</label>
+            <input type="text" id="ordCustPincode" pattern="\d{6}" placeholder="626189" required />
+          </div>
+        </div>
+
+        <div class="builder-box">
+          <div class="builder-search-row">
+            <div class="builder-search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="ordProductSearch"
+                placeholder="Search cracker by name or code (e.g. Bijili, Sp1)..." autocomplete="off" />
+            </div>
+            <span id="ordProductMatchCount" class="builder-match-count">0 crackers</span>
+          </div>
+          <div class="builder-controls">
+            <select id="ordProductPick" aria-label="Select cracker item"></select>
+            <input type="number" id="ordItemQty" min="1" value="1" aria-label="Item quantity" />
+            <button type="button" id="addOrderItemBtn" class="btn btn-outline">+ Add Item</button>
+          </div>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Cracker Item</th>
+                  <th>Packing</th>
+                  <th>Qty</th>
+                  <th>Offer Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="manualOrderItemsBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" style="text-align:right;font-weight:700;">Grand Total:</td>
+                  <td id="manualOrderTotal" style="font-weight:700;">₹0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="createOrderModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Create Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD ENQUIRY / SUBSCRIBER ================= -->
+  <div id="enquiryModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Add Enquiry</h3>
+        <button type="button" class="modal-close" data-close="enquiryModal">✕</button>
+      </div>
+      <form id="enquiryForm" class="modal-body">
+        <div class="field-group">
+          <label for="enqType">Enquiry Type</label>
+          <select id="enqType">
+            <option value="CART_ORDER">CART_ORDER</option>
+            <option value="BULK_ENQUIRY">BULK_ENQUIRY</option>
+            <option value="CONTACT">CONTACT</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="enqName">Customer Name</label>
+          <input type="text" id="enqName" placeholder="Anonymous" />
+        </div>
+        <div class="field-group">
+          <label for="enqPhone">Phone *</label>
+          <input type="tel" id="enqPhone" required />
+        </div>
+        <div class="field-group">
+          <label for="enqNote">Notes</label>
+          <textarea id="enqNote" rows="2" placeholder="Optional enquiry details..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="enquiryModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="subscriberModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Add Newsletter Subscriber</h3>
+        <button type="button" class="modal-close" data-close="subscriberModal">✕</button>
+      </div>
+      <form id="subscriberForm" class="modal-body">
+        <div class="field-group">
+          <label for="subEmail">Email Address *</label>
+          <input type="email" id="subEmail" placeholder="customer@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="subSource">Source</label>
+          <input type="text" id="subSource" value="Website Footer" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="subscriberModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Add Subscriber</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT NEWS CARD ================= -->
+  <div id="newsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="newsModalTitle">Add News Card</h3>
+        <button type="button" class="modal-close" data-close="newsModal">✕</button>
+      </div>
+      <form id="newsForm" class="modal-body">
+        <input type="hidden" id="newsId" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="newsBadge">Badge / Label</label>
+            <input type="text" id="newsBadge" placeholder="e.g. NEWS, OFFER, ALERT" value="NEWS" />
+          </div>
+          <div class="field-group">
+            <label for="newsSortOrder">Display Order</label>
+            <input type="number" id="newsSortOrder" min="0" value="0" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="newsTitle">Card Headline (optional)</label>
+          <input type="text" id="newsTitle" placeholder="e.g. Diwali Express Dispatch" />
+        </div>
+        <div class="field-group">
+          <label for="newsText">Running News Text *</label>
+          <textarea id="newsText" rows="3" placeholder="Enter announcement text to scroll on the website..."
+            required></textarea>
+        </div>
+        <label class="checkbox-inline-row">
+          <input type="checkbox" id="newsActive" checked />
+          <span>Show in website running text ticker</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="newsModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save News Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SETTINGS & BACKUP ================= -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Admin Settings, Security &amp; Backup</h3>
+        <button type="button" class="modal-close" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-split">
+          <form id="securityForm" class="settings-box">
+            <h4>Change Admin Credentials</h4>
+            <div class="field-group">
+              <label for="secUsername">Username</label>
+              <input type="text" id="secUsername" required />
+            </div>
+            <div class="field-group">
+              <label for="secCurrentPass">Current Password</label>
+              <input type="password" id="secCurrentPass" required />
+            </div>
+            <div class="field-group">
+              <label for="secNewPass">New Password</label>
+              <input type="password" id="secNewPass" minlength="4" required />
+            </div>
+            <button type="submit" class="btn btn-gold">Update Password</button>
+          </form>
+
+          <div class="settings-box">
+            <h4>MongoDB Atlas Backup &amp; Seed Reset</h4>
+            <p class="settings-desc">
+              Download a complete JSON snapshot from MongoDB Atlas or re-seed the default 7 categories, 15 cracker
+              types, and 166 crackers.
+            </p>
+            <div class="backup-stack">
+              <button type="button" id="backupExportBtn" class="btn btn-outline btn-block">
+                Download Atlas Backup (.json)
+              </button>
+              <button type="button" id="resetAllBtn" class="btn btn-danger btn-block">
+                Reset Catalog Seed in MongoDB Atlas
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: EXPORT ORDERNOW HTML ================= -->
+  <div id="exportHtmlModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Export Product Cards HTML for ordernow.html</h3>
+        <button type="button" class="modal-close" data-close="exportHtmlModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-desc">
+          Copy or download the updated <code>&lt;tbody id="productTable"&gt;</code> HTML generated from your current
+          Products &amp; Offers data.
+        </p>
+        <textarea id="exportHtmlOutput" class="code-export-box" readonly></textarea>
+        <div class="modal-footer">
+          <button type="button" id="copyHtmlExportBtn" class="btn btn-outline">Copy HTML</button>
+          <button type="button" id="downloadHtmlExportBtn" class="btn btn-gold">Download HTML</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./assets/js/admin-catalog-seed.js?v=2.0.0"></script>
+  <script src="./assets/js/admin.js?v=3.2.2"></script>
+</body>
+
+</html>

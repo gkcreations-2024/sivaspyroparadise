@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Siva's Pyro Paradise - Order Confirmation</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/order.css?v=2.0.0" />
+    <style>
+      .order-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        text-align: left;
+        margin: 18px 0;
+        background: #faf9f5;
+        border: 1px solid #e7e2d7;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .order-meta-item label {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6e695f;
+        margin-bottom: 3px;
+      }
+      .order-meta-item strong {
+        font-size: 14px;
+        color: #1f1d1a;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .st-Pending {
+        background: #fff4e5;
+        color: #b45309;
+        border: 1px solid #fde68a;
+      }
+      .st-Confirmed {
+        background: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+      }
+      .st-Processing {
+        background: #f3e8ff;
+        color: #7e22ce;
+        border: 1px solid #e9d5ff;
+      }
+      .st-Delivered {
+        background: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+      }
+      .st-Cancelled {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+      }
+      .summary-table-wrap {
+        overflow-x: auto;
+        margin-bottom: 18px;
+        border: 1px solid #e7e2d7;
+        border-radius: 10px;
+      }
+      .summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+      }
+      .summary-table th,
+      .summary-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #eeeae1;
+      }
+      .summary-table th {
+        background: #1c140d;
+        color: #f5d57d;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .summary-table tfoot td {
+        font-weight: 700;
+        font-size: 14px;
+        background: #faf9f5;
+      }
+      .status-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .refresh-status-btn {
+        background: #b68e35;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 14px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .refresh-status-btn:hover {
+        background: #9f7a29;
+      }
+      .track-box {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid #e7e2d7;
+        text-align: left;
+      }
+      .track-form {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .track-form input {
+        flex: 1;
+        min-width: 160px;
+        padding: 9px 12px;
+        border: 1px solid #dad4c8;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .track-msg {
+        font-size: 12.5px;
+        margin-top: 8px;
+        color: #b91c1c;
+      }
+      .success-buttons {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .success-buttons a {
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+      @media (max-width: 600px) {
+        .order-meta-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="subsuc">
+      <div class="success-container">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h1 class="success-title" id="confirmTitle">Order Placed Successfully!</h1>
+        <p class="success-message" id="confirmSubtitle">
+          Thank you for your order with Siva's Pyro Paradise. Your order has been saved and is
+          being processed.
+        </p>
+
+        <div id="orderDetailsSection" style="display: none">
+          <div class="status-toolbar">
+            <span style="font-size: 13px; color: #6e695f">
+              Live Status synced with store:
+              <strong id="liveSyncTime">Just now</strong>
+            </span>
+            <button type="button" id="refreshStatusBtn" class="refresh-status-btn">
+              ↻ Refresh Order Status
+            </button>
+          </div>
+
+          <div class="order-meta-grid">
+            <div class="order-meta-item">
+              <label>Order ID</label>
+              <strong id="dispOrderNumber">-</strong>
+            </div>
+            <div class="order-meta-item">
+              <label>Invoice / Bill No</label>
+              <strong id="dispBillNo">-</strong>
+            </div>
+            <div class="order-meta-item">
+              <label>Current Order Status</label>
+              <span id="dispOrderStatus" class="status-pill st-Pending">Pending</span>
+            </div>
+            <div class="order-meta-item">
+              <label>Payment Method &amp; Status</label>
+              <strong id="dispPaymentInfo">-</strong>
+            </div>
+            <div class="order-meta-item">
+              <label>Customer &amp; Mobile</label>
+              <strong id="dispCustomer">-</strong>
+            </div>
+            <div class="order-meta-item">
+              <label>Shipping Address</label>
+              <strong id="dispAddress">-</strong>
+            </div>
+          </div>
+
+          <div id="dispAdminNoteWrap" style="display: none; text-align: left; margin-bottom: 14px">
+            <div
+              style="
+                background: #eef6ff;
+                border: 1px solid #bfdbfe;
+                color: #1e40af;
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+              "
+            >
+              <strong>Store Note:</strong> <span id="dispAdminNote"></span>
+            </div>
+          </div>
+
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cracker Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="dispItemsBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" style="text-align: right">Grand Total:</td>
+                  <td id="dispGrandTotal">₹0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="success-buttons">
+          <a id="paymentLinkBtn" href="./payment.html" style="background-color: #16a34a">
+            Complete / View Payment <i class="fas fa-credit-card"></i>
+          </a>
+          <a href="./ordernow.html" style="background-color: #b68e35">
+            Continue Shopping <i class="fas fa-bag-shopping"></i>
+          </a>
+          <a href="./index.html" style="background-color: #1c140d">
+            Home <i class="fas fa-arrow-left"></i>
+          </a>
+        </div>
+
+        <div class="track-box">
+          <strong style="font-size: 13.5px; color: #1f1d1a">
+            Check / Track Live Order Status
+          </strong>
+          <form id="trackOrderForm" class="track-form">
+            <input
+              type="text"
+              id="trackOrderNumber"
+              placeholder="Order ID (e.g. ORD-20261214-...)"
+              required
+            />
+            <input
+              type="tel"
+              id="trackMobile"
+              placeholder="10-digit Mobile Number"
+              pattern="[0-9]{10}"
+              required
+            />
+            <button type="submit" class="refresh-status-btn">Track Order</button>
+          </form>
+          <div id="trackErrorMsg" class="track-msg" role="alert"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        const API_BASE =
+          window.location.protocol === "file:"
+            ? "http://localhost:5501/api"
+            : `${window.location.origin}/api`;
+
+        function escapeHtml(val) {
+          return String(val == null ? "" : val)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function formatPaymentLabel(method) {
+          const map = {
+            CASH_ON_DELIVERY: "Cash on Delivery",
+            UPI_GPAY: "UPI / GPay / PhonePe",
+            BANK_TRANSFER: "Bank Transfer",
+            DIRECT_ORDER: "Direct Order",
+          };
+          return map[method] || method || "Direct Order";
+        }
+
+        function formatMoney(v) {
+          const num = parseFloat(String(v == null ? "0" : v).replace(/[^\d.]/g, "")) || 0;
+          return "₹" + num.toLocaleString("en-IN");
+        }
+
+        let currentOrder = null;
+        try {
+          currentOrder = JSON.parse(
+            sessionStorage.getItem("lastOrderInfo") ||
+              localStorage.getItem("spp_last_order_v1") ||
+              "null"
+          );
+        } catch {
+          currentOrder = null;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const queryOrderNum = (params.get("order") || "").trim().toUpperCase();
+
+        function renderOrder(ord) {
+          if (!ord || !ord.orderNumber) return;
+          currentOrder = ord;
+          const serialized = JSON.stringify(ord);
+          sessionStorage.setItem("lastOrderInfo", serialized);
+          try {
+            localStorage.setItem("spp_last_order_v1", serialized);
+          } catch {}
+
+          document.getElementById("orderDetailsSection").style.display = "block";
+          document.getElementById("dispOrderNumber").textContent = `#${ord.orderNumber}`;
+          document.getElementById("dispBillNo").textContent = ord.invoiceNo || ord.billNo || "-";
+
+          const status = ord.status || "Pending";
+          const statusEl = document.getElementById("dispOrderStatus");
+          statusEl.textContent = status;
+          statusEl.className = `status-pill st-${status}`;
+
+          const titleEl = document.getElementById("confirmTitle");
+          const subEl = document.getElementById("confirmSubtitle");
+          if (status === "Confirmed") {
+            titleEl.textContent = "Order Confirmed!";
+            subEl.textContent =
+              "Your order has been confirmed by Siva's Pyro Paradise and is queued for packing.";
+          } else if (status === "Processing") {
+            titleEl.textContent = "Order Processing!";
+            subEl.textContent = "Your fireworks order is being packed for dispatch.";
+          } else if (status === "Delivered") {
+            titleEl.textContent = "Order Delivered!";
+            subEl.textContent = "Thank you! Your order has been delivered.";
+          } else if (status === "Cancelled") {
+            titleEl.textContent = "Order Cancelled";
+            subEl.textContent = "This order was cancelled. Please contact support for details.";
+          } else {
+            titleEl.textContent = "Order Placed Successfully!";
+            subEl.textContent =
+              "Thank you! Your order is saved in our system and awaiting store confirmation.";
+          }
+
+          document.getElementById("dispPaymentInfo").textContent = `${formatPaymentLabel(
+            ord.paymentMethod
+          )} · ${ord.paymentStatus || "Pending"}`;
+
+          const c = ord.customer || {};
+          document.getElementById("dispCustomer").textContent = c.name
+            ? `${c.name} (${c.mobile || "-"})`
+            : c.mobile || "-";
+          document.getElementById("dispAddress").textContent =
+            [c.address, c.city, c.pincode].filter(Boolean).join(", ") || "-";
+
+          const noteWrap = document.getElementById("dispAdminNoteWrap");
+          if (ord.note) {
+            document.getElementById("dispAdminNote").textContent = ord.note;
+            noteWrap.style.display = "block";
+          } else {
+            noteWrap.style.display = "none";
+          }
+
+          const itemsBody = document.getElementById("dispItemsBody");
+          itemsBody.innerHTML = (ord.items || [])
+            .map((it, idx) => {
+              const qty = Number(it.qty || it.quantity || 1);
+              const price = formatMoney(it.price);
+              const lineTotal = formatMoney(
+                it.total != null ? it.total : (parseFloat(it.price) || 0) * qty
+              );
+              return `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td>${escapeHtml(it.name)}</td>
+                  <td>${qty}</td>
+                  <td>${price}</td>
+                  <td><strong>${lineTotal}</strong></td>
+                </tr>
+              `;
+            })
+            .join("");
+
+          document.getElementById("dispGrandTotal").textContent = formatMoney(ord.totalAmount);
+          document.getElementById("liveSyncTime").textContent = new Date().toLocaleTimeString(
+            "en-IN"
+          );
+
+          const payBtn = document.getElementById("paymentLinkBtn");
+          payBtn.href = `./payment.html?order=${encodeURIComponent(ord.orderNumber)}`;
+
+          if (!document.getElementById("trackOrderNumber").value) {
+            document.getElementById("trackOrderNumber").value = ord.orderNumber;
+          }
+          if (!document.getElementById("trackMobile").value && c.mobile) {
+            document.getElementById("trackMobile").value = c.mobile;
+          }
+        }
+
+        async function fetchLiveOrder(orderNo, mobile) {
+          const msgEl = document.getElementById("trackErrorMsg");
+          msgEl.textContent = "";
+          if (!orderNo || !mobile) return;
+          try {
+            const res = await fetch(
+              `${API_BASE}/orders/track/${encodeURIComponent(
+                orderNo
+              )}?mobile=${encodeURIComponent(mobile)}`
+            );
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.error || "Unable to fetch live order status.");
+            }
+            renderOrder(data);
+          } catch (err) {
+            msgEl.textContent = err.message;
+          }
+        }
+
+        if (currentOrder) {
+          renderOrder(currentOrder);
+          const ordNum = queryOrderNum || currentOrder.orderNumber;
+          const mob = currentOrder.customer && currentOrder.customer.mobile;
+          if (ordNum && mob) {
+            await fetchLiveOrder(ordNum, mob);
+          }
+        } else if (queryOrderNum) {
+          document.getElementById("trackOrderNumber").value = queryOrderNum;
+        }
+
+        document.getElementById("refreshStatusBtn").addEventListener("click", function () {
+          if (currentOrder && currentOrder.orderNumber && currentOrder.customer?.mobile) {
+            fetchLiveOrder(currentOrder.orderNumber, currentOrder.customer.mobile);
+          }
+        });
+
+        document.getElementById("trackOrderForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const ordNo = document.getElementById("trackOrderNumber").value.trim().toUpperCase();
+          const mob = document.getElementById("trackMobile").value.replace(/\D/g, "");
+          fetchLiveOrder(ordNo, mob);
+        });
+      });
+    </script>
+    <script src="./script.js"></script>
+  </body>
+</html>

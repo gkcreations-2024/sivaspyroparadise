@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="title"
+      content="Siva's Pyro Paradise | Best Crackers Shop in Sivakasi | Wholesale Price"
+    />
+    <meta
+      name="description"
+      content="Siva's Pyro Paradise Sivakasi - Buy premium quality crackers, fancy fireworks, and gift boxes at wholesale prices. Direct from Sivakasi factory. Order online now!"
+    />
+    <meta
+      name="keywords"
+      content="Siva's Pyro Paradise, Sivakasi Crackers, Online Crackers Booking, Wholesale Fireworks Sivakasi, Best Cracker Shop, Deepavali Crackers, Fancy Fireworks, Siva's Crackers Sivakasi"
+    />
+    <meta name="author" content="GK Creations" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <title>Siva's Pyro Paradise - Cart Summary &amp; Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./assets/css/download.css" />
+    <link rel="stylesheet" href="./assets/css/cartsum.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <style>
+      body {
+        height: auto;
+        min-height: 100vh;
+      }
+      .checkout-alert {
+        margin: 14px 0;
+        padding: 12px 15px;
+        border-radius: 6px;
+        font-family: "Poppins", sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        display: none;
+      }
+      .checkout-alert.show {
+        display: block;
+      }
+      .checkout-alert.error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+      }
+      .checkout-alert.warn {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+        text-align: center;
+      }
+      .checkout-alert a {
+        color: #b91c1c;
+        font-weight: 700;
+        margin-left: 8px;
+        text-decoration: underline;
+      }
+      .submit-btn[disabled] {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="spp-main-header">
+      <div class="spp-nav-container">
+        <div class="spp-brand-logo">
+          <img src="./assets/img/new logo.png" alt="Siva's Pyro Paradise" />
+        </div>
+
+        <ul class="spp-nav-menu-list" id="sppMobileMenu">
+          <li class="spp-menu-item"><a href="./index.html" class="spp-menu-link">Home</a></li>
+          <li class="spp-menu-item"><a href="./ordernow.html" class="spp-menu-link">Order Now</a></li>
+          <li class="spp-menu-item"><a href="./aboutus.html" class="spp-menu-link">About Us</a></li>
+          <li class="spp-menu-item"><a href="./services.html" class="spp-menu-link">Services</a></li>
+          <li class="spp-menu-item"><a href="./safetytips.html" class="spp-menu-link">Safety Tips</a></li>
+          <li class="spp-menu-item"><a href="./shipping.html" class="spp-menu-link">Shipping</a></li>
+          <li class="spp-menu-item"><a href="./contact.html" class="spp-menu-link">Contact</a></li>
+          <li class="spp-menu-item"><a href="./download.html" class="spp-menu-link">Download</a></li>
+        </ul>
+
+        <div class="spp-hamburger-trigger" id="sppNavToggle">
+          <span class="spp-bar"></span>
+          <span class="spp-bar"></span>
+          <span class="spp-bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <a href="https://wa.me/919655982583" class="whatsapp-modern" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+      <span class="tooltip">Chat with us</span>
+    </a>
+
+    <div class="navbar">
+      <div class="subnavbar">
+        <div class="logo">
+          <img src="./assets/img/new logo.png" alt="Siva's Pyro Paradise" />
+        </div>
+        <div class="links">
+          <a href="./index.html">Home</a>
+          <a href="./ordernow.html">Order Now</a>
+          <a href="./aboutus.html">About Us</a>
+          <a href="./services.html">Services</a>
+          <a href="./safetytips.html">Safety Tips</a>
+          <a href="./shipping.html">Shipping</a>
+          <a href="./contact.html">Contact</a>
+          <a href="./download.html">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="cartSummary">
+      <h2>Cart Summary</h2>
+      <div id="emptyCartAlert" class="checkout-alert warn">
+        Your cart is currently empty. Please select crackers before placing an order.
+        <a href="./ordernow.html">Browse Crackers →</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total Price</th>
+          </tr>
+        </thead>
+        <tbody id="cartTable">
+          <!-- Cart items will be dynamically added here -->
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" style="text-align: right">Total Amount:</td>
+            <td id="totalAmount">₹0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="container">
+      <h1>Billing &amp; Shipping Info</h1>
+      <form id="customerForm" novalidate>
+        <label for="name">Customer Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter Your Name"
+          required
+        />
+
+        <label for="mobile">Mobile Number *</label>
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="Enter 10-Digit Mobile Number"
+          required
+          pattern="[0-9]{10}"
+        />
+
+        <label for="customerEmail">E-Mail Id</label>
+        <input
+          type="email"
+          id="customerEmail"
+          name="email"
+          placeholder="Enter Your E-Mail Id (optional)"
+        />
+
+        <label for="address">Shipping Address *</label>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          placeholder="Enter Door No, Street &amp; Area"
+          required
+        />
+
+        <label for="city">City *</label>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          placeholder="Enter Your City"
+          required
+        />
+
+        <label for="pincode">PIN Code *</label>
+        <input
+          type="text"
+          id="pincode"
+          name="pincode"
+          placeholder="Enter 6-Digit PIN Code"
+          required
+          pattern="\d{6}"
+        />
+
+        <label for="referred">Who Referred You?</label>
+        <input
+          type="text"
+          id="referred"
+          name="referred"
+          placeholder="Enter reference (e.g. Friend, Instagram, Google)"
+        />
+
+        <label for="paymentMethod">Payment Method *</label>
+        <select id="paymentMethod" name="paymentMethod" required>
+          <option value="CASH_ON_DELIVERY">Cash on Delivery (COD / Pay at Dispatch)</option>
+          <option value="UPI_GPAY">UPI / Google Pay / PhonePe / Paytm</option>
+          <option value="BANK_TRANSFER">Direct Bank Transfer</option>
+        </select>
+
+        <div id="orderErrorBanner" class="checkout-alert error" role="alert"></div>
+
+        <div class="button-group">
+          <button
+            type="submit"
+            id="placeOrderBtn"
+            class="submit-btn"
+            style="background-color: rgb(40, 167, 69)"
+            onmouseover="if(!this.disabled)this.style.backgroundColor='rgb(30,140,60)'"
+            onmouseout="if(!this.disabled)this.style.backgroundColor='rgb(40,167,69)'"
+          >
+            Place Order
+          </button>
+          <button
+            type="reset"
+            class="clear-btn"
+            style="background-color: rgb(220, 53, 69)"
+            onmouseover="this.style.backgroundColor='rgb(210,43,39)'"
+            onmouseout="this.style.backgroundColor='rgb(220,53,69)'"
+          >
+            Clear All
+          </button>
+          <button
+            type="button"
+            class="back-btn"
+            style="background-color: rgb(0, 123, 255)"
+            onmouseover="this.style.backgroundColor='rgb(0,103,205)'"
+            onmouseout="this.style.backgroundColor='rgb(0,123,255)'"
+            onclick="window.location.href='./ordernow.html'"
+          >
+            Back
+          </button>
+        </div>
+      </form>
+
+      <div class="loading-overlay" id="loading-overlay"></div>
+      <div id="loading-indicator" class="spinner-multi" style="display: none"></div>
+    </div>
+
+    <div class="main-footer-wrapper">
+      <div class="footer-content-inner">
+        <div class="footer-col about-col">
+          <img
+            src="./assets/img/footerlogo.png"
+            alt="Siva's Pyro Paradise"
+            class="footer-logo"
+          />
+          <p class="brand-desc">
+            Celebrate the spirit of Diwali with India's most trusted aerial display collection.
+            Guaranteed brilliance in every spark.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col location-col">
+          <h4 class="footer-heading">Our Location</h4>
+          <div class="location-card">
+            <div class="map-icon-wrapper">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <div class="address-details">
+              <p><strong>Main Factory Outlet:</strong></p>
+              <p>Sivakasi to Sattur Main Road,</p>
+              <p>Konampatti (Near Check Post)</p>
+            </div>
+            <a
+              href="https://www.google.com/maps/place/Iniya+Crackers/@9.4111664,77.8509289,17z/data=!4m10!1m2!2m1!1sIniya+Crackers!3m6!1s0x3b06cbed8eaf215d:0xb3a2c148fe28a18a!8m2!3d9.4111676!4d77.855693!15sCg5Jbml5YSBDcmFja2Vyc5IBEGNvcnBvcmF0ZV9vZmZpY2XgAQA!16s%2Fg%2F11w1k05rh8?hl=en&entry=ttu&g_ep=EgoyMDI2MDIwNC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              class="map-link"
+            >
+              <i class="fas fa-directions"></i> Get Directions
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col links-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-menu">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./ordernow.html">Shop Collections</a></li>
+            <li><a href="./safetytips.html">Safety Tips</a></li>
+            <li><a href="./shipping.html">Shipping Policy</a></li>
+            <li><a href="./download.html">Download Price List</a></li>
+          </ul>
+        </div>
+        <div class="footer-col hours-col">
+          <h4 class="footer-heading">Business Hours</h4>
+          <div class="hours-list">
+            <div class="hour-item">
+              <span class="day">Mon - Sat:</span>
+              <span class="time">09:00 AM - 08:00 PM</span>
+            </div>
+            <div class="hour-item">
+              <span class="day">Sunday:</span>
+              <span class="time highlight">10:00 AM - 02:00 PM</span>
+            </div>
+            <p class="seasonal-note">* Open 24/7 during Diwali Season</p>
+          </div>
+        </div>
+        <div class="footer-col contact-col">
+          <h4 class="footer-heading">Get in Touch</h4>
+          <div class="contact-mini-card">
+            <div class="mini-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="mini-text">
+              <span>+91 96559 82583</span>
+              <span>+91 63791 03683</span>
+            </div>
+          </div>
+          <div class="contact-mini-card email-card">
+            <div class="mini-icon"><i class="fas fa-envelope"></i></div>
+            <div class="mini-text">
+              <span>sivaspyroparadise@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 Siva's Pyro Paradise. All Rights Reserved &amp; Developed By GK Creations In
+          Sivakasi.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const cartTable = document.getElementById("cartTable");
+        const totalAmountElement = document.getElementById("totalAmount");
+        const customerForm = document.getElementById("customerForm");
+        const emptyCartAlert = document.getElementById("emptyCartAlert");
+        const errorBanner = document.getElementById("orderErrorBanner");
+        const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+        let isSubmitting = false;
+
+        function escapeHtml(val) {
+          return String(val == null ? "" : val)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function showError(msg) {
+          errorBanner.textContent = msg;
+          errorBanner.classList.add("show");
+          errorBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function clearError() {
+          errorBanner.textContent = "";
+          errorBanner.classList.remove("show");
+        }
+
+        function showLoadingIndicator() {
+          document.getElementById("loading-indicator").style.display = "block";
+          document.getElementById("loading-overlay").style.display = "block";
+        }
+
+        function hideLoadingIndicator() {
+          document.getElementById("loading-indicator").style.display = "none";
+          document.getElementById("loading-overlay").style.display = "none";
+        }
+
+        let cartDetails = [];
+        try {
+          cartDetails = JSON.parse(sessionStorage.getItem("cartDetails") || "[]");
+          if (!Array.isArray(cartDetails)) cartDetails = [];
+        } catch {
+          cartDetails = [];
+        }
+        const totalAmount = sessionStorage.getItem("totalAmount") || "0";
+
+        if (cartDetails.length > 0) {
+          emptyCartAlert.classList.remove("show");
+          cartDetails.forEach((item, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td>${escapeHtml(item.sno || index + 1)}</td>
+              <td>${escapeHtml(item.name)}</td>
+              <td>${escapeHtml(item.quantity)}</td>
+              <td>${escapeHtml(item.price)}</td>
+              <td>${escapeHtml(item.total)}</td>
+            `;
+            cartTable.appendChild(row);
+          });
+          totalAmountElement.textContent = `₹${totalAmount}`;
+        } else {
+          emptyCartAlert.classList.add("show");
+          placeOrderBtn.disabled = true;
+        }
+
+        customerForm.addEventListener("reset", function () {
+          clearError();
+        });
+
+        customerForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          if (isSubmitting) return;
+          clearError();
+
+          if (!cartDetails.length) {
+            showError("Your cart is empty. Please add crackers before placing an order.");
+            return;
+          }
+
+          const rawMobile = String(customerForm.mobile.value || "").replace(/\D/g, "");
+          const mobile =
+            rawMobile.length === 12 && rawMobile.startsWith("91")
+              ? rawMobile.slice(2)
+              : rawMobile;
+
+          const customerDetails = {
+            name: String(customerForm.name.value || "").trim(),
+            mobile,
+            email: String(customerForm.email.value || "").trim(),
+            address: String(customerForm.address.value || "").trim(),
+            city: String(customerForm.city.value || "").trim(),
+            pincode: String(customerForm.pincode.value || "").trim(),
+            referred: String(customerForm.referred.value || "").trim() || "Direct",
+            paymentMethod: customerForm.paymentMethod.value || "CASH_ON_DELIVERY",
+          };
+
+          if (customerDetails.name.length < 2) {
+            showError("Please enter your full name (at least 2 characters).");
+            customerForm.name.focus();
+            return;
+          }
+          if (!/^\d{10}$/.test(customerDetails.mobile)) {
+            showError("Please enter a valid 10-digit mobile number.");
+            customerForm.mobile.focus();
+            return;
+          }
+          if (
+            customerDetails.email &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerDetails.email)
+          ) {
+            showError("Please enter a valid email address or leave it blank.");
+            customerForm.email.focus();
+            return;
+          }
+          if (!customerDetails.address) {
+            showError("Please enter your shipping address.");
+            customerForm.address.focus();
+            return;
+          }
+          if (!customerDetails.city) {
+            showError("Please enter your city.");
+            customerForm.city.focus();
+            return;
+          }
+          if (!/^\d{6}$/.test(customerDetails.pincode)) {
+            showError("Please enter a valid 6-digit PIN code.");
+            customerForm.pincode.focus();
+            return;
+          }
+
+          const currentTime = new Date().toLocaleTimeString("en-IN");
+          const apiBase =
+            window.location.protocol === "file:"
+              ? "http://localhost:5501/api"
+              : `${window.location.origin}/api`;
+
+          isSubmitting = true;
+          placeOrderBtn.disabled = true;
+          placeOrderBtn.textContent = "Placing Order...";
+          showLoadingIndicator();
+
+          try {
+            const response = await fetch(`${apiBase}/orders`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                customerDetails,
+                cartDetails,
+                paymentMethod: customerDetails.paymentMethod,
+                totalAmount,
+              }),
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data || !data.success || !data.orderNumber || !data.billNo) {
+              throw new Error(
+                (data && data.error) ||
+                  `Order could not be confirmed (HTTP ${response.status}). Please try again.`
+              );
+            }
+
+            const orderSummaryPayload = {
+              billNo: data.billNo,
+              orderNumber: data.orderNumber,
+              status: data.status || "Pending",
+              paymentMethod: data.paymentMethod || customerDetails.paymentMethod,
+              paymentStatus: data.paymentStatus || "Pending",
+              totalAmount: data.totalAmount || totalAmount,
+              createdAt: (data.order && data.order.createdAt) || new Date().toISOString(),
+              customer: (data.order && data.order.customer) || customerDetails,
+              items: (data.order && data.order.items) || cartDetails,
+            };
+
+            const serialized = JSON.stringify(orderSummaryPayload);
+            sessionStorage.setItem("lastOrderInfo", serialized);
+            try {
+              localStorage.setItem("spp_last_order_v1", serialized);
+            } catch {
+              // Ignore storage quota errors
+            }
+
+            try {
+              if (window.jspdf && window.jspdf.jsPDF) {
+                generatePDF(
+                  customerDetails,
+                  cartDetails,
+                  orderSummaryPayload.totalAmount,
+                  currentTime,
+                  data.billNo,
+                  data.orderNumber
+                );
+              }
+            } catch (pdfErr) {
+              console.warn("PDF generation skipped after confirmed order save:", pdfErr);
+            }
+
+            sessionStorage.removeItem("cartDetails");
+            sessionStorage.removeItem("totalAmount");
+            hideLoadingIndicator();
+            window.location.href = `orderedsuccessfully.html?order=${encodeURIComponent(
+              data.orderNumber
+            )}`;
+          } catch (error) {
+            isSubmitting = false;
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = "Place Order";
+            hideLoadingIndicator();
+            console.error("Order placement failed:", error);
+            showError(error.message || "Unable to place order right now. Please try again.");
+          }
+        });
+
+        function generatePDF(customerDetails, cartDetails, finalTotal, orderTime, billNo, orderNo) {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+          const pageHeight = doc.internal.pageSize.height;
+          const pageWidth = doc.internal.pageSize.width;
+          const marginBottom = 20;
+          const lineHeight = 10;
+          const headerHeight = 52;
+          const currentDate = new Date().toLocaleDateString("en-IN");
+
+          function sanitizeText(text) {
+            return String(text == null ? "" : text).replace(/[^\x20-\x7E]/g, "");
+          }
+
+          function wrapText(text, columnWidth) {
+            return doc.splitTextToSize(sanitizeText(text), columnWidth);
+          }
+
+          function drawHeader(isFirstPage) {
+            if (isFirstPage) {
+              doc.setFontSize(16);
+              doc.text("Siva's Pyro Paradise", 10, 12);
+              doc.setFontSize(11);
+              doc.text(`Order No: ${sanitizeText(orderNo)}`, pageWidth - 75, 12);
+              doc.text(`Bill No: ${sanitizeText(billNo)}`, pageWidth - 75, 19);
+              doc.setFontSize(10);
+              doc.text("Konampatti, Sivakasi - 626189", 10, 22);
+              doc.text("Phone: +91 96559 82583 / +91 63791 03683", 10, 29);
+              doc.text("Email: sivaspyroparadise@gmail.com", 10, 36);
+              doc.text(`Date: ${sanitizeText(currentDate)}`, pageWidth - 75, 29);
+              doc.text(`Time: ${sanitizeText(orderTime)}`, pageWidth - 75, 36);
+              doc.line(10, 44, pageWidth - 10, 44);
+            } else {
+              doc.line(10, 10, pageWidth - 10, 10);
+            }
+          }
+
+          function drawFooter() {
+            doc.setFontSize(11);
+            doc.line(10, pageHeight - marginBottom, pageWidth - 10, pageHeight - marginBottom);
+            doc.text(
+              "Thank you for shopping with Siva's Pyro Paradise!",
+              pageWidth / 2,
+              pageHeight - marginBottom + 10,
+              { align: "center" }
+            );
+          }
+
+          function drawTableHeaders(startY) {
+            const headers = ["S.No", "Description", "Quantity", "Price", "Total"];
+            const columnWidths = [20, 80, 30, 30, 30];
+            headers.forEach((header, i) => {
+              const x = 10 + columnWidths.slice(0, i).reduce((a, b) => a + b, 0);
+              doc.text(header, x, startY);
+            });
+            doc.line(10, startY + 2, pageWidth - 10, startY + 2);
+            return startY + lineHeight;
+          }
+
+          drawHeader(true);
+          doc.setFontSize(11);
+          doc.text("Billed To:", 10, headerHeight + 5);
+          doc.text(sanitizeText(`Name: ${customerDetails.name}`), 10, headerHeight + 13);
+          doc.text(
+            sanitizeText(
+              `Address: ${customerDetails.address}, ${customerDetails.city} - ${customerDetails.pincode}`
+            ),
+            10,
+            headerHeight + 21
+          );
+          doc.text(sanitizeText(`Mobile: ${customerDetails.mobile}`), 10, headerHeight + 29);
+          doc.text(
+            sanitizeText(`Payment: ${customerDetails.paymentMethod}`),
+            10,
+            headerHeight + 37
+          );
+
+          let startY = drawTableHeaders(headerHeight + 52);
+          cartDetails.forEach((item, index) => {
+            const wrappedText = wrapText(item.name, 75);
+            if (startY + lineHeight * wrappedText.length > pageHeight - marginBottom - 30) {
+              drawFooter();
+              doc.addPage();
+              drawHeader(false);
+              startY = drawTableHeaders(20);
+            }
+            doc.text(String(index + 1), 10, startY);
+            wrappedText.forEach((line, i) => {
+              doc.text(sanitizeText(line), 30, startY + i * lineHeight);
+            });
+            doc.text(sanitizeText(item.quantity), 110, startY);
+            doc.text(sanitizeText(item.price), 140, startY);
+            doc.text(sanitizeText(item.total), 170, startY);
+            startY += lineHeight * wrappedText.length;
+          });
+
+          const totalSummaryText = `Total Amount: Rs. ${sanitizeText(finalTotal)}`;
+          doc.setFont("helvetica", "bold");
+          doc.text(totalSummaryText, 10, startY + 10);
+          drawFooter();
+          doc.save(`SivaPyro-Invoice-${billNo}.pdf`);
+        }
+      });
+    </script>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
