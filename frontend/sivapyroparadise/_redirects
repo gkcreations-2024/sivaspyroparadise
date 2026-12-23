@@ -1,1 +1,1 @@
-# API requests are routed by the redirects in the root netlify.toml.
+/api/*  https://sivapyroparadise.online/api/:splat  200
