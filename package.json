@@ -9,13 +9,14 @@
     "test": "node backend/tests/smoke.test.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
-    "mongoose": "^8.9.5",
-    "nodemailer": "^6.9.16"
+    "mongoose": "^9.13.6",
+    "nodemailer": "^11.1.0",
+    "serverless-http": "^4.0.0"
   }
 }

@@ -172,6 +172,12 @@
         }
       }
 
+      @media (prefers-reduced-motion: reduce) {
+        .spp-news-track, .spp-news-dot { animation: none; }
+        .spp-news-viewport { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+        .spp-news-half[aria-hidden="true"] { display: none; }
+      }
+
       @media (max-width: 768px) {
         .spp-news-ticker-bar {
           min-height: 38px;
@@ -220,6 +226,9 @@
     return `<div class="spp-news-card">${inner}</div>`;
   }
 
+  let lastNewsJson = null;
+  let newsLoading = false;
+
   function renderNewsTicker(items) {
     const existing = document.getElementById("sppNewsTickerBar");
     if (!Array.isArray(items) || !items.length) {
@@ -263,7 +272,7 @@
     `;
 
     if (!existing) {
-      const navbar = document.querySelector(".navbar");
+      const navbar = document.querySelector(".spp-main-header") || document.querySelector(".navbar");
       if (navbar && navbar.parentNode) {
         navbar.insertAdjacentElement("afterend", bar);
       } else {
@@ -273,6 +282,8 @@
   }
 
   async function loadNewsTicker() {
+    if (newsLoading) return;
+    newsLoading = true;
     try {
       const res = await fetch(`${API_BASE}/news/public?_=${Date.now()}`, {
         cache: "no-store",
@@ -282,14 +293,26 @@
         return;
       }
       const data = await res.json();
-      renderNewsTicker(data.items || []);
+      if (!Array.isArray(data.items)) throw new Error("Invalid news response");
+      const json = JSON.stringify(data.items);
+      if (json !== lastNewsJson) {
+        renderNewsTicker(data.items);
+        lastNewsJson = json;
+      }
     } catch (err) {
       console.warn("[NewsTicker] Unable to reach news API:", err && err.message ? err.message : err);
+    } finally {
+      newsLoading = false;
     }
   }
 
   window.renderSppNewsTicker = renderNewsTicker;
   window.refreshSppNewsTicker = loadNewsTicker;
 
-  document.addEventListener("DOMContentLoaded", loadNewsTicker);
+  document.addEventListener("DOMContentLoaded", () => {
+    loadNewsTicker();
+    window.setInterval(() => {
+      if (!document.hidden) loadNewsTicker();
+    }, 60000);
+  });
 })();

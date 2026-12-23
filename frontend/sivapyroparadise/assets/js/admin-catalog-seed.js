@@ -1,3 +1,4 @@
+(function (window) {
 // Auto-extracted catalog seed from ordernow.html (7 categories, 15 cracker types, 166 products)
 window.SPP_SEED_CATEGORIES = [
   {
@@ -2333,3 +2334,5 @@ window.SPP_SEED_PRODUCTS = [
     "image": "./assets/crackers/1.webp"
   }
 ];
+
+})(typeof module !== "undefined" && module.exports ? module.exports : window);
