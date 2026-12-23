@@ -489,7 +489,7 @@
     margin-top: 15px;
     height: 690px;
     width: 100%;
-    background-image: url(../img/back.jpg);
+    background: linear-gradient(135deg, #1c140d 0%, #2c1e12 100%);
 }
 .subfooterdivi{
     padding-top: 50px;
