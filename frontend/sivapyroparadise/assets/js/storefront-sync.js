@@ -15,6 +15,9 @@
     giftbox: "gift-boxes-section",
   };
 
+  let activeRequestId = 0;
+  let initialFetchPromise = null;
+
   function escapeHtml(val) {
     return String(val == null ? "" : val)
       .replace(/&/g, "&amp;")
@@ -26,13 +29,6 @@
 
   function formatINR(num) {
     return "₹" + (Number(num) || 0).toLocaleString("en-IN");
-  }
-
-  function calcDiscount(mrp, price) {
-    const m = Number(mrp) || 0;
-    const p = Number(price) || 0;
-    if (m <= 0 || p >= m) return 0;
-    return Math.round(((m - p) / m) * 100);
   }
 
   function bindImageModal() {
@@ -51,30 +47,65 @@
   }
 
   function renderOfferBanner(offer) {
-    if (!offer || !offer.enabled || !offer.banner) return;
     const existing = document.getElementById("sppOfferBanner");
-    if (existing) existing.remove();
+    if (!offer || !offer.enabled || !offer.banner) {
+      if (existing) existing.remove();
+      return;
+    }
 
-    const banner = document.createElement("div");
+    const banner = existing || document.createElement("div");
     banner.id = "sppOfferBanner";
     banner.style.cssText =
       "background:#111111;color:#f5d57d;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:0.4px;";
     banner.textContent = offer.banner;
 
-    const container = document.querySelector(".container");
-    if (container && container.parentNode) {
-      container.parentNode.insertBefore(banner, container);
+    if (!existing) {
+      const container = document.querySelector(".container");
+      if (container && container.parentNode) {
+        container.parentNode.insertBefore(banner, container);
+      }
+    }
+  }
+
+  function renderStatusRow(tbody, message, showRetry) {
+    if (!tbody) return;
+    tbody.classList.remove("is-loading");
+    const retryHtml = showRetry
+      ? '<button type="button" id="sppRetryCatalogBtn" class="catalog-reset-btn" style="margin-top:12px;">Retry</button>'
+      : "";
+    tbody.innerHTML = `
+      <tr class="catalog-status-row">
+        <td colspan="5">
+          <div class="catalog-status-box">
+            <p>${escapeHtml(message)}</p>
+            ${retryHtml}
+          </div>
+        </td>
+      </tr>
+    `;
+    const countEl = document.getElementById("orderSearchCount");
+    if (countEl) countEl.textContent = showRetry ? "Unable to load" : "0 crackers";
+
+    const retryBtn = document.getElementById("sppRetryCatalogBtn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => loadStorefront(true));
     }
   }
 
   function renderAtlasProducts(data) {
     const tbody = document.getElementById("productTable");
-    if (!tbody || !Array.isArray(data.products) || !data.products.length) return;
+    if (!tbody) return;
+
+    const products = Array.isArray(data && data.products) ? data.products : [];
+    if (!products.length) {
+      renderStatusRow(tbody, "No active crackers are currently available.", false);
+      return;
+    }
 
     const typesMap = new Map((data.types || []).map((t) => [t.id, t]));
     const grouped = new Map();
 
-    data.products.forEach((p) => {
+    products.forEach((p) => {
       const t = typesMap.get(p.typeId);
       const key = t ? t.id : "general";
       if (!grouped.has(key)) {
@@ -87,60 +118,47 @@
       grouped.get(key).items.push(p);
     });
 
-    const cartSvg =
-      '<svg class="cart-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 14.26l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 3.5H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.26-.24z"/></svg>';
-
     const htmlParts = [];
     grouped.forEach((group) => {
       const anchor = ANCHOR_BY_TYPE_SLUG[group.slug];
       const idAttr = anchor ? ` id="${escapeHtml(anchor)}"` : "";
       htmlParts.push(
-        `<tr class="product-category"${idAttr}><td colspan="5">${escapeHtml(group.title)}</td></tr>`
+        `<tr class="product-category"${idAttr} data-category-name="${escapeHtml(group.title)}"><td colspan="5"><span class="cat-title-text">${escapeHtml(group.title)}</span><span class="cat-count-pill">✦ ${group.items.length} ITEMS</span></td></tr>`
       );
 
       group.items.forEach((p) => {
-        const disc = calcDiscount(p.mrp, p.price);
-        const tagText = String(p.tag || "").trim();
-        const tagCls = tagText.toUpperCase() === "BESTSELLER" ? "tag-best" : "tag-top";
-        const discHtml = disc > 0 ? `<span class="badge-discount">${disc}% off</span>` : "";
-        const tagHtml = tagText
-          ? `<span class="badge-tag ${tagCls}">${escapeHtml(tagText)}</span>`
-          : "";
         const mrpHtml =
           Number(p.mrp) > Number(p.price) ? `<s class="mrp">${formatINR(p.mrp)}</s>` : "";
-        const perHtml = p.per ? `<span class="per">(${escapeHtml(p.per)})</span>` : "";
+        const metaParts = [];
+        if (p.code) metaParts.push(escapeHtml(p.code));
+        if (p.per) metaParts.push(escapeHtml(p.per));
+        const metaText = metaParts.join(" • ");
 
         htmlParts.push(`
           <tr class="product-card">
             <td class="card-media">
-              ${discHtml}
-              ${tagHtml}
               <img src="${escapeHtml(p.image || "./assets/crackers/1.webp")}" class="product-img" alt="${escapeHtml(p.name)}" loading="lazy" />
             </td>
             <td class="card-title">${escapeHtml(p.name)}</td>
-            <td class="card-code">${escapeHtml(p.code)}</td>
             <td class="card-pricing">
-              <span class="price" data-price="${Number(p.price)}">${formatINR(p.price)}</span>
               ${mrpHtml}
-              ${perHtml}
+              <span class="price" data-price="${Number(p.price)}">${formatINR(p.price)}</span>
             </td>
+            <td class="card-code">${metaText}</td>
             <td class="card-actions">
-              <button type="button" class="add-to-cart-btn" onclick="addToCartCard(this)">
-                ${cartSvg}
-                <span>ADD TO CART</span>
-              </button>
               <div class="quantity-controls">
                 <button type="button" class="qt-btn minus" onclick="updateQty(this, -1)" aria-label="Decrease quantity">−</button>
                 <input type="number" class="quantity" value="0" min="0" readonly aria-label="Quantity for ${escapeHtml(p.name)}" />
                 <button type="button" class="qt-btn plus" onclick="updateQty(this, 1)" aria-label="Increase quantity">+</button>
-                <span class="subtotal">₹0</span>
               </div>
+              <span class="subtotal">₹0</span>
             </td>
           </tr>
         `);
       });
     });
 
+    tbody.classList.remove("is-loading");
     tbody.innerHTML = htmlParts.join("\n");
     bindImageModal();
     if (typeof window.refreshOrderCatalogFilters === "function") {
@@ -148,15 +166,48 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
+  function fetchStorefrontFresh() {
+    return fetch(`${API_BASE}/storefront?_=${Date.now()}`, {
+      cache: "no-store",
+      headers: {
+        "Cache-Control": "no-cache",
+        Pragma: "no-cache",
+      },
+    }).then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return res.json();
+    });
+  }
+
+  async function loadStorefront(forceNew) {
+    const reqId = ++activeRequestId;
+    const tbody = document.getElementById("productTable");
     try {
-      const res = await fetch(`${API_BASE}/storefront`);
-      if (!res.ok) return;
-      const data = await res.json();
+      const promise =
+        !forceNew && initialFetchPromise ? initialFetchPromise : fetchStorefrontFresh();
+      initialFetchPromise = null;
+      const data = await promise;
+      if (reqId !== activeRequestId) return;
       renderOfferBanner(data.offer);
       renderAtlasProducts(data);
     } catch {
-      // Static HTML cards remain active if backend/Atlas is offline
+      if (reqId !== activeRequestId) return;
+      renderStatusRow(
+        tbody,
+        "Unable to load the latest product catalog. Please check your connection and try again.",
+        true
+      );
     }
-  });
+  }
+
+  // Start fetching immediately on script load (no artificial delay)
+  initialFetchPromise = fetchStorefrontFresh();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => loadStorefront(false));
+  } else {
+    loadStorefront(false);
+  }
 })();

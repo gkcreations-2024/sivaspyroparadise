@@ -45,9 +45,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (quantity > 0) {
                 const subtotal = price * quantity;
                 subtotalCell.textContent = '₹' + subtotal;
+                const titleEl = row.querySelector('.card-title');
                 cartItems.push({
                     sno: index + 1,
-                    name: row.cells[1].textContent,
+                    name: titleEl ? titleEl.textContent : row.cells[1].textContent,
                     quantity: quantity,
                     price: '₹' + price,
                     totalPrice: subtotal

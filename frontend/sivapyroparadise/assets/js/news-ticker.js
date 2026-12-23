@@ -33,15 +33,48 @@
       .spp-news-ticker-bar {
         width: 100%;
         display: flex;
-        align-items: stretch;
-        background: linear-gradient(90deg, #1c140d 0%, #2c1e12 50%, #1c140d 100%);
-        border-top: 1px solid rgba(212, 168, 67, 0.35);
-        border-bottom: 2px solid #b78d38;
-        min-height: 46px;
+        align-items: center;
+        background: linear-gradient(90deg, #1a0b1d 0%, #4a0e4e 50%, #1a0b1d 100%);
+        border-top: 1px solid rgba(245, 213, 125, 0.28);
+        border-bottom: 2px solid #d4a843;
+        min-height: 44px;
         overflow: hidden;
         position: relative;
         z-index: 90;
         font-family: "Poppins", sans-serif;
+        box-shadow: 0 4px 16px rgba(26, 11, 29, 0.18);
+      }
+
+      .spp-news-label {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        height: 44px;
+        background: linear-gradient(135deg, #d4a843 0%, #f5d57d 100%);
+        color: #1c140d;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.9px;
+        text-transform: uppercase;
+        z-index: 2;
+        box-shadow: 4px 0 14px rgba(0, 0, 0, 0.28);
+      }
+
+      .spp-news-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #b91c1c;
+        box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.7);
+        animation: sppNewsPulse 1.8s infinite;
+      }
+
+      @keyframes sppNewsPulse {
+        0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.65); }
+        70% { box-shadow: 0 0 0 7px rgba(185, 28, 28, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
       }
 
       .spp-news-viewport {
@@ -50,6 +83,8 @@
         display: flex;
         align-items: center;
         position: relative;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
       }
 
       .spp-news-track {
@@ -74,33 +109,39 @@
       .spp-news-card {
         display: inline-flex;
         align-items: center;
-        gap: 9px;
-        margin: 6px 12px;
-        padding: 5px 14px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(212, 168, 67, 0.42);
+        gap: 10px;
+        padding: 0 22px;
         color: #ffffff;
         font-size: 13.5px;
         line-height: 1.3;
         text-decoration: none;
         white-space: nowrap;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
+        position: relative;
+        transition: color 0.2s ease;
       }
 
-      a.spp-news-card:hover {
-        background: rgba(212, 168, 67, 0.22);
-        border-color: #f5d57d;
+      .spp-news-card::after {
+        content: "✦";
+        margin-left: 22px;
+        color: #f5d57d;
+        font-size: 12px;
+        opacity: 0.75;
+      }
+
+      a.spp-news-card:hover .spp-news-text {
+        color: #f5d57d;
+        text-decoration: underline;
       }
 
       .spp-news-badge {
-        background: #d4a843;
-        color: #1c140d;
-        font-size: 10.5px;
-        font-weight: 800;
+        background: rgba(245, 213, 125, 0.16);
+        border: 1px solid rgba(245, 213, 125, 0.5);
+        color: #f5d57d;
+        font-size: 10px;
+        font-weight: 700;
         padding: 2px 8px;
-        border-radius: 999px;
-        letter-spacing: 0.5px;
+        border-radius: 6px;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
       }
 
@@ -110,8 +151,9 @@
       }
 
       .spp-news-text {
-        color: #ffffff;
+        color: #f9fafb;
         font-weight: 500;
+        letter-spacing: 0.2px;
       }
 
       .spp-news-link-arrow {
@@ -131,16 +173,25 @@
 
       @media (max-width: 768px) {
         .spp-news-ticker-bar {
-          min-height: 40px;
+          min-height: 38px;
         }
-        .spp-news-card {
-          margin: 5px 8px;
-          padding: 4px 11px;
-          font-size: 12px;
+        .spp-news-label {
+          height: 38px;
+          padding: 0 11px;
+          font-size: 10px;
           gap: 6px;
         }
+        .spp-news-card {
+          padding: 0 14px;
+          font-size: 12px;
+          gap: 7px;
+        }
+        .spp-news-card::after {
+          margin-left: 14px;
+          font-size: 10px;
+        }
         .spp-news-badge {
-          font-size: 9.5px;
+          font-size: 9px;
           padding: 2px 6px;
         }
       }
@@ -198,6 +249,10 @@
     bar.setAttribute("aria-label", "Latest News");
     bar.style.setProperty("--spp-ticker-duration", `${durationSec}s`);
     bar.innerHTML = `
+      <div class="spp-news-label">
+        <span class="spp-news-dot" aria-hidden="true"></span>
+        <span>Updates</span>
+      </div>
       <div class="spp-news-viewport">
         <div class="spp-news-track">
           <div class="spp-news-half">${halfHtml}</div>

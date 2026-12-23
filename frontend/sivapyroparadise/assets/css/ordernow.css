@@ -420,19 +420,19 @@
   }
 
   .product-catalog-table tbody#productTable {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-    gap: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
   }
 
   .product-catalog-table tr.product-category {
-    grid-column: 1 / -1;
     display: block;
+    width: 100%;
     height: auto;
     border: none;
     background: transparent;
-    margin-top: 20px;
+    margin-top: 18px;
     margin-bottom: 2px;
   }
 
@@ -443,41 +443,64 @@
   .product-catalog-table tr.product-category td {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     width: 100%;
     height: auto;
-    padding: 0 0 10px 0;
+    padding: 11px 18px;
     border: none;
-    border-bottom: 1.5px solid #e5e0d5;
-    background: transparent;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #620a63 0%, #9b228e 100%);
+    box-shadow: 0 4px 12px rgba(98, 10, 99, 0.22);
     text-align: left;
     font-family: "Poppins", sans-serif;
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    color: #1a1a1a;
+    color: #ffffff;
     transform: none;
   }
 
+  .cat-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .product-catalog-table tr.product-card {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: center;
     background: #ffffff;
-    border: 1px solid #ece9e1;
-    border-radius: 2px;
+    border: 1px solid #ece9f2;
+    border-radius: 16px;
+    padding: 12px 16px;
     overflow: hidden;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    box-shadow: 0 2px 10px rgba(24, 16, 40, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
 
   .product-catalog-table tr.product-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(98, 10, 99, 0.09);
   }
 
   .product-catalog-table tr.product-card.in-cart {
-    border-color: #111111;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border-color: #7b0d6e;
+    box-shadow: 0 4px 16px rgba(123, 13, 110, 0.12);
   }
 
   .product-catalog-table tr.product-card td {
@@ -492,14 +515,17 @@
   }
 
   .product-catalog-table tr.product-card td.card-media {
-    order: 1;
+    grid-column: 1;
+    grid-row: 1 / 4;
     position: relative;
-    aspect-ratio: 1 / 1;
-    background-color: #f1f1f1;
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+    background-color: #f6f4f9;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 6px;
     overflow: hidden;
   }
 
@@ -509,163 +535,95 @@
     object-fit: contain;
     mix-blend-mode: multiply;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease;
   }
 
   .product-catalog-table tr.product-card:hover td.card-media .product-img {
-    transform: scale(1.05);
-  }
-
-  .badge-discount {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 2;
-    background-color: #167a32;
-    color: #ffffff;
-    font-family: "Poppins", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 5px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.2px;
-  }
-
-  .badge-tag {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 2;
-    background-color: #b78d38;
-    color: #ffffff;
-    font-family: "Poppins", sans-serif;
-    font-size: 9.5px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 5px 8px;
-    border-radius: 2px;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-  }
-
-  .product-catalog-table tr.product-card td.card-code {
-    order: 2;
-    padding: 14px 16px 2px;
-    font-family: "Poppins", sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    color: #8c7b6b;
-    line-height: 1.2;
+    transform: scale(1.06);
   }
 
   .product-catalog-table tr.product-card td.card-title {
-    order: 3;
-    padding: 2px 16px 8px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 16px;
-    font-weight: 500;
-    color: #1b1b1b;
-    line-height: 1.35;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-family: "Poppins", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1f1b2d;
+    line-height: 1.28;
+    text-transform: uppercase;
   }
 
   .product-catalog-table tr.product-card td.card-pricing {
-    order: 4;
-    padding: 0 16px 14px;
+    grid-column: 2;
+    grid-row: 2;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
     font-family: "Poppins", sans-serif;
-  }
-
-  .product-catalog-table tr.product-card td.card-pricing .price {
-    font-size: 18px;
-    font-weight: 700;
-    color: #111111;
-    line-height: 1.2;
   }
 
   .product-catalog-table tr.product-card td.card-pricing .mrp {
-    font-size: 13px;
-    font-weight: 400;
-    color: #8c8c8c;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #9ca3af;
     text-decoration: line-through;
   }
 
-  .product-catalog-table tr.product-card td.card-pricing .per {
-    font-size: 12px;
-    font-weight: 400;
-    color: #777777;
+  .product-catalog-table tr.product-card td.card-pricing .price {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #6b0f6c;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 7px;
+  }
+
+  .product-catalog-table tr.product-card td.card-code {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
   }
 
   .product-catalog-table tr.product-card td.card-actions {
-    order: 5;
-    margin-top: auto;
-    padding: 0 16px 16px;
-  }
-
-  .add-to-cart-btn {
-    width: 100%;
-    height: 42px;
-    background-color: #111111;
-    color: #ffffff;
-    border: none;
-    border-radius: 2px;
-    font-family: "Poppins", sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
+    grid-column: 3;
+    grid-row: 1 / 4;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-  }
-
-  .add-to-cart-btn:hover {
-    background-color: #2b2b2b;
-  }
-
-  .add-to-cart-btn:active {
-    transform: scale(0.99);
-  }
-
-  .cart-btn-icon {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
+    justify-content: flex-end;
+    gap: 16px;
+    width: auto;
   }
 
   .product-catalog-table tr.product-card .quantity-controls {
-    display: none;
-    width: 100%;
-    height: 42px;
-    background-color: #111111;
-    border-radius: 2px;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 6px;
-    gap: 4px;
-  }
-
-  .product-catalog-table tr.product-card.in-cart .add-to-cart-btn {
-    display: none;
-  }
-
-  .product-catalog-table tr.product-card.in-cart .quantity-controls {
-    display: flex;
+    background-color: #eef0f6;
+    border-radius: 10px;
+    padding: 3px 6px;
+    gap: 2px;
+    height: 36px;
   }
 
   .product-catalog-table tr.product-card .qt-btn {
-    width: 32px;
-    height: 30px;
-    background-color: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    background-color: transparent;
+    color: #1f1b2d;
     border: none;
-    border-radius: 2px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
     font-size: 16px;
@@ -676,22 +634,22 @@
   }
 
   .product-catalog-table tr.product-card .qt-btn:hover {
-    background-color: rgba(255, 255, 255, 0.24);
+    background-color: rgba(107, 15, 108, 0.1);
   }
 
   .product-catalog-table tr.product-card .qt-btn:active {
-    background-color: rgba(255, 255, 255, 0.32);
+    background-color: rgba(107, 15, 108, 0.18);
   }
 
   .product-catalog-table tr.product-card .quantity {
-    width: 36px;
-    height: 30px;
+    width: 30px;
+    height: 28px;
     background: transparent;
-    color: #ffffff;
+    color: #1f1b2d;
     border: none;
     text-align: center;
     font-family: "Poppins", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     pointer-events: none;
     -moz-appearance: textfield;
@@ -704,13 +662,103 @@
   }
 
   .product-catalog-table tr.product-card .subtotal {
-    margin-left: auto;
-    padding-right: 8px;
+    min-width: 56px;
+    text-align: right;
     font-family: "Poppins", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: #e2c178;
+    font-size: 15px;
+    font-weight: 700;
+    color: #6b0f6c;
     white-space: nowrap;
+  }
+
+  @keyframes sppSkeletonShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .catalog-skeleton-row,
+  .catalog-status-row {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+  }
+
+  .catalog-skeleton-row td,
+  .catalog-status-row td {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 0;
+  }
+
+  .catalog-skeleton-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .skeleton-card {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) 110px;
+    grid-template-rows: 16px 14px;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: center;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #ece9f2;
+    border-radius: 16px;
+  }
+
+  .skeleton-media,
+  .skeleton-line,
+  .skeleton-btn {
+    background: linear-gradient(90deg, #f1eef6 25%, #e5e0ee 50%, #f1eef6 75%);
+    background-size: 200% 100%;
+    animation: sppSkeletonShimmer 1.3s infinite linear;
+    border-radius: 8px;
+  }
+
+  .skeleton-media {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+  }
+
+  .skeleton-line {
+    grid-column: 2;
+    height: 14px;
+    width: 70%;
+  }
+
+  .skeleton-line.short {
+    width: 45%;
+  }
+
+  .skeleton-line.price {
+    display: none;
+  }
+
+  .skeleton-btn {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    height: 36px;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .catalog-status-box {
+    text-align: center;
+    padding: 36px 20px;
+    background: #ffffff;
+    border: 1px solid #ece9f2;
+    border-radius: 16px;
+    font-family: "Poppins", sans-serif;
+    color: #4b5563;
   }
 
   .modal {
@@ -1593,90 +1641,83 @@
       }
 
       .product-catalog-table tbody#productTable {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
       .product-catalog-table tr.product-category td {
-        font-size: 15px;
-        letter-spacing: 1.4px;
-        padding-bottom: 8px;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        padding: 9px 14px;
+      }
+
+      .cat-count-pill {
+        font-size: 10px;
+        padding: 3px 9px;
+      }
+
+      .product-catalog-table tr.product-card {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        column-gap: 10px;
+        row-gap: 3px;
+        padding: 10px 12px;
+        border-radius: 14px;
       }
 
       .product-catalog-table tr.product-card td.card-media {
-        padding: 8px;
-      }
-
-      .badge-discount {
-        top: 8px;
-        left: 8px;
-        font-size: 10px;
-        padding: 4px 8px;
-      }
-
-      .badge-tag {
-        top: 8px;
-        right: 8px;
-        font-size: 8.5px;
-        padding: 4px 6px;
-      }
-
-      .product-catalog-table tr.product-card td.card-code {
-        padding: 10px 12px 2px;
-        font-size: 10px;
+        width: 64px;
+        height: 64px;
+        padding: 4px;
+        border-radius: 10px;
       }
 
       .product-catalog-table tr.product-card td.card-title {
-        padding: 2px 12px 6px;
-        font-size: 14px;
+        font-size: 12.5px;
       }
 
       .product-catalog-table tr.product-card td.card-pricing {
-        padding: 0 12px 10px;
-        gap: 5px;
-      }
-
-      .product-catalog-table tr.product-card td.card-pricing .price {
-        font-size: 15px;
+        gap: 6px;
       }
 
       .product-catalog-table tr.product-card td.card-pricing .mrp {
         font-size: 11px;
       }
 
-      .product-catalog-table tr.product-card td.card-pricing .per {
+      .product-catalog-table tr.product-card td.card-pricing .price {
         font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      .product-catalog-table tr.product-card td.card-code {
+        font-size: 10px;
       }
 
       .product-catalog-table tr.product-card td.card-actions {
-        padding: 0 12px 12px;
+        gap: 8px;
       }
 
-      .add-to-cart-btn,
       .product-catalog-table tr.product-card .quantity-controls {
-        height: 38px;
-      }
-
-      .add-to-cart-btn {
-        font-size: 10px;
-        letter-spacing: 0.9px;
-        gap: 6px;
+        height: 32px;
+        padding: 2px 4px;
+        border-radius: 8px;
       }
 
       .product-catalog-table tr.product-card .qt-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 15px;
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
       }
 
       .product-catalog-table tr.product-card .quantity {
-        width: 28px;
-        font-size: 13px;
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
       }
 
       .product-catalog-table tr.product-card .subtotal {
-        font-size: 11px;
-        padding-right: 4px;
+        min-width: 42px;
+        font-size: 13px;
       }
 
       #cartSummary {

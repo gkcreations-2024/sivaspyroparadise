@@ -201,12 +201,6 @@ font-size:26px;
 <div class="payment-details">
 
 <div class="payment-card">
-<div class="label"><i class="fa-solid fa-qrcode"></i>UPI ID</div>
-<div class="value" id="upi">sivapyro@upi</div>
-<button class="copy-btn" onclick="copyUPI()">Copy</button>
-</div>
-
-<div class="payment-card">
 <div class="label"><i class="fa-brands fa-google-pay"></i>Google Pay</div>
 <div class="value">+91 96559 82583</div>
 </div>
@@ -230,12 +224,6 @@ font-size:26px;
 </div>
 
 <script>
-
-function copyUPI(){
-let text=document.getElementById("upi").innerText;
-navigator.clipboard.writeText(text);
-alert("UPI ID Copied!");
-}
 
 function goHome(){
 window.location.href="index.html";

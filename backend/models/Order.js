@@ -41,6 +41,8 @@ const orderSchema = new mongoose.Schema(
       enum: ["Pending", "Confirmed", "Processing", "Delivered", "Cancelled"],
       default: "Pending",
     },
+    termsAccepted: { type: Boolean, required: true, default: false },
+    termsAcceptedAt: { type: Date, default: null },
     note: { type: String, default: "" },
   },
   { timestamps: true }

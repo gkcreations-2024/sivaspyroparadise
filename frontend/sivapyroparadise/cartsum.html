@@ -33,6 +33,7 @@
     />
     <link rel="stylesheet" href="./assets/css/download.css" />
     <link rel="stylesheet" href="./assets/css/cartsum.css" />
+    <link rel="stylesheet" href="./assets/css/order-terms.css?v=1.0.0" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
     <style>
       body {
@@ -227,6 +228,8 @@
           <option value="UPI_GPAY">UPI / Google Pay / PhonePe / Paytm</option>
           <option value="BANK_TRANSFER">Direct Bank Transfer</option>
         </select>
+
+        <div id="sppOrderTermsMount"></div>
 
         <div id="orderErrorBanner" class="checkout-alert error" role="alert"></div>
 
@@ -490,6 +493,16 @@
             return;
           }
 
+          const termsState = window.sppOrderTerms
+            ? window.sppOrderTerms.getAcceptance()
+            : { termsAccepted: false, termsAcceptedAt: null };
+          if (!termsState.termsAccepted) {
+            showError("Please read and agree to the Order Terms & Conditions before placing your order.");
+            const cb = document.getElementById("sppAgreeTermsCheckbox");
+            if (cb) cb.focus();
+            return;
+          }
+
           const currentTime = new Date().toLocaleTimeString("en-IN");
           const apiBase =
             window.location.protocol === "file:"
@@ -510,6 +523,8 @@
                 cartDetails,
                 paymentMethod: customerDetails.paymentMethod,
                 totalAmount,
+                termsAccepted: termsState.termsAccepted,
+                termsAcceptedAt: termsState.termsAcceptedAt,
               }),
             });
 
@@ -678,5 +693,6 @@
     </script>
 
     <script src="./script.js"></script>
+    <script src="./assets/js/order-terms.js?v=1.0.0"></script>
   </body>
 </html>

@@ -121,6 +121,9 @@ router.get("/health", (req, res) => {
 /* ================= PUBLIC STOREFRONT ROUTES ================= */
 router.get("/storefront", requireDb, async (req, res) => {
   try {
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+    res.set("Pragma", "no-cache");
+    res.set("Expires", "0");
     const [categories, types, products, offer, news] = await Promise.all([
       Category.find({}).sort({ createdAt: 1 }),
       CrackerType.find({}).sort({ createdAt: 1 }),
@@ -168,6 +171,15 @@ router.post("/orders", requireDb, async (req, res) => {
     const paymentMethod = normalizePaymentMethod(
       body.paymentMethod || customerDetails.paymentMethod
     );
+    const termsAccepted = body.termsAccepted === true;
+    const rawAcceptedAt = body.termsAcceptedAt ? new Date(body.termsAcceptedAt) : new Date();
+    const termsAcceptedAt = Number.isNaN(rawAcceptedAt.getTime()) ? new Date() : rawAcceptedAt;
+
+    if (!termsAccepted) {
+      return res.status(400).json({
+        error: "Please read and agree to the Order Terms & Conditions before placing your order.",
+      });
+    }
 
     if (!name || name.length < 2) {
       return res.status(400).json({ error: "Please enter customer name (at least 2 characters)." });
@@ -259,6 +271,8 @@ router.post("/orders", requireDb, async (req, res) => {
           paymentMethod,
           paymentStatus: "Pending",
           status: "Pending",
+          termsAccepted: true,
+          termsAcceptedAt,
         });
         break;
       } catch (createErr) {
