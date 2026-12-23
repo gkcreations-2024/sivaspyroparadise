@@ -1701,7 +1701,7 @@
               badge: item.badge || "NEWS",
               title: item.title || "",
               text: item.text,
-              link: "",
+              link: item.link || "",
               sortOrder: Number(item.sortOrder) || 0,
               active: item.active === false,
             }),

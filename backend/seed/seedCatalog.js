@@ -1,33 +1,26 @@
-const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
 
 const Category = require("../models/Category");
 const CrackerType = require("../models/CrackerType");
 const Product = require("../models/Product");
 const Offer = require("../models/Offer");
 const AdminConfig = require("../models/AdminConfig");
-const { hashPassword } = require("../utils/auth");
+const { hashPassword, isProduction } = require("../utils/auth");
 
 function loadFrontendSeedData() {
-  const seedFile = path.resolve(
-    __dirname,
-    "../../frontend/sivapyroparadise/assets/js/admin-catalog-seed.js"
-  );
-  const code = fs.readFileSync(seedFile, "utf8");
-  const sandbox = { window: {} };
-  vm.createContext(sandbox);
-  vm.runInContext(code, sandbox);
+  const seed = require("../../frontend/sivapyroparadise/assets/js/admin-catalog-seed.js");
   return {
-    categories: sandbox.window.SPP_SEED_CATEGORIES || [],
-    types: sandbox.window.SPP_SEED_TYPES || [],
-    products: sandbox.window.SPP_SEED_PRODUCTS || [],
+    categories: seed.SPP_SEED_CATEGORIES || [],
+    types: seed.SPP_SEED_TYPES || [],
+    products: seed.SPP_SEED_PRODUCTS || [],
   };
 }
 
 async function ensureAdminAndOffer() {
   const existingAdmin = await AdminConfig.findOne({ key: "admin_auth" });
   if (!existingAdmin) {
+    if (isProduction() && !process.env.ADMIN_PASS) {
+      throw new Error("ADMIN_PASS must be configured to initialize the admin account.");
+    }
     await AdminConfig.create({
       key: "admin_auth",
       username: process.env.ADMIN_USER || "admin",

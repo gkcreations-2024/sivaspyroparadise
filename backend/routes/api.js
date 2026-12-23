@@ -61,7 +61,7 @@ function requireDb(req, res, next) {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
       error:
-        "MongoDB Atlas is not connected. Add MONGODB_URI in backend/.env and restart the server.",
+        "MongoDB Atlas is not connected. Check the MONGODB_URI environment variable and database access.",
     });
   }
   next();
@@ -168,6 +168,7 @@ router.get("/storefront", requireDb, async (req, res) => {
 });
 
 router.get("/news/public", requireDb, async (req, res) => {
+  res.set("Cache-Control", "no-store");
   try {
     const items = await NewsItem.find({ active: { $ne: false } }).sort({
       sortOrder: 1,

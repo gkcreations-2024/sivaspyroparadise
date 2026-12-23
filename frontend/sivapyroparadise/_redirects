@@ -1,3 +1,1 @@
-# Netlify API Proxy Configuration
-# Uncomment the line below and replace YOUR-HOSTINGER-BACKEND-DOMAIN with your live Hostinger backend domain:
-# /api/*  https://YOUR-HOSTINGER-BACKEND-DOMAIN/api/:splat  200
+# API requests are routed by the redirects in the root netlify.toml.

@@ -1,9 +1,13 @@
 const crypto = require("crypto");
 
+function isProduction() {
+  return process.env.NODE_ENV === "production" || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
+}
+
 function getSecret() {
   const secret = process.env.ADMIN_TOKEN_SECRET;
-  if (!secret && process.env.NODE_ENV === "production") {
-    console.warn("[Auth] ADMIN_TOKEN_SECRET is not set in production! Set a strong random secret.");
+  if (!secret && isProduction()) {
+    throw new Error("ADMIN_TOKEN_SECRET must be configured in production.");
   }
   return secret || "sivapyro-atlas-default-secret";
 }
@@ -60,6 +64,7 @@ function requireAdmin(req, res, next) {
 }
 
 module.exports = {
+  isProduction,
   hashPassword,
   verifyPassword,
   signAdminToken,
