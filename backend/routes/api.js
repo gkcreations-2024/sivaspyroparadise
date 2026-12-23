@@ -33,6 +33,30 @@ const { resetCatalogToSeed, ensureAdminAndOffer } = require("../seed/seedCatalog
 
 const router = express.Router();
 
+const loginAttempts = new Map();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 10;
+
+function checkLoginRateLimit(req, res, next) {
+  const ip =
+    String(req.headers["x-forwarded-for"] || req.ip || "unknown")
+      .split(",")[0]
+      .trim();
+  const now = Date.now();
+  const entry = loginAttempts.get(ip);
+  if (!entry || now > entry.resetAt) {
+    loginAttempts.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+    return next();
+  }
+  if (entry.count >= LOGIN_MAX_ATTEMPTS) {
+    return res.status(429).json({
+      error: "Too many login attempts. Please wait 15 minutes and try again.",
+    });
+  }
+  entry.count += 1;
+  next();
+}
+
 function requireDb(req, res, next) {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
@@ -368,8 +392,13 @@ router.get("/orders/track/:orderNumber", requireDb, async (req, res) => {
 
 router.post("/enquiries", requireDb, async (req, res) => {
   try {
-    const { type = "CONTACT", name = "Anonymous", phone, note = "" } = req.body || {};
-    if (!phone) return res.status(400).json({ error: "Phone number is required." });
+    const type = String(req.body?.type || "CONTACT").trim().slice(0, 40);
+    const name = String(req.body?.name || "Anonymous").trim().slice(0, 120) || "Anonymous";
+    const phone = normalizeMobile(req.body?.phone);
+    const note = String(req.body?.note || "").trim().slice(0, 1000);
+    if (!/^\d{10}$/.test(phone)) {
+      return res.status(400).json({ error: "Please enter a valid 10-digit phone number." });
+    }
     const created = await Enquiry.create({ type, name, phone, note });
     res.status(201).json({ success: true, enquiry: created });
   } catch (err) {
@@ -380,14 +409,16 @@ router.post("/enquiries", requireDb, async (req, res) => {
 router.post("/newsletter", requireDb, async (req, res) => {
   try {
     const email = String(req.body?.email || "").trim().toLowerCase();
-    if (!email) return res.status(400).json({ error: "Valid email is required." });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: "Valid email is required." });
+    }
     const existing = await Newsletter.findOne({ email });
     if (existing) {
       return res.status(409).json({ error: "Email is already subscribed." });
     }
     const created = await Newsletter.create({
       email,
-      source: req.body?.source || "Website",
+      source: String(req.body?.source || "Website").trim().slice(0, 60),
     });
     res.status(201).json({ success: true, subscriber: created });
   } catch (err) {
@@ -396,7 +427,7 @@ router.post("/newsletter", requireDb, async (req, res) => {
 });
 
 /* ================= ADMIN AUTH ================= */
-router.post("/admin/login", requireDb, async (req, res) => {
+router.post("/admin/login", checkLoginRateLimit, requireDb, async (req, res) => {
   try {
     await ensureAdminAndOffer();
     const { username, password } = req.body || {};
@@ -418,10 +449,14 @@ router.put("/admin/credentials", requireDb, requireAdmin, async (req, res) => {
     if (!cfg || !verifyPassword(currentPassword, cfg.passwordHash)) {
       return res.status(400).json({ error: "Current password is incorrect." });
     }
-    if (!newPassword || String(newPassword).length < 4) {
-      return res.status(400).json({ error: "New password must be at least 4 characters." });
+    if (!newPassword || String(newPassword).length < 6) {
+      return res.status(400).json({ error: "New password must be at least 6 characters." });
     }
-    cfg.username = String(username || cfg.username).trim();
+    const nextUser = String(username || cfg.username).trim();
+    if (!nextUser || nextUser.length < 3) {
+      return res.status(400).json({ error: "Username must be at least 3 characters." });
+    }
+    cfg.username = nextUser;
     cfg.passwordHash = hashPassword(newPassword);
     await cfg.save();
     const token = signAdminToken(cfg.username);

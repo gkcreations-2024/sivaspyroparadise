@@ -5,7 +5,11 @@
   "description": "Siva's Pyro Paradise storefront, admin panel, and MongoDB Atlas API",
   "scripts": {
     "start": "node backend/server.js",
-    "seed": "node backend/seed/runSeed.js"
+    "seed": "node backend/seed/runSeed.js",
+    "test": "node backend/tests/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -10,7 +10,21 @@ const { seedCatalogIfEmpty } = require("./seed/seedCatalog");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = String(process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins.length
+      ? (origin, cb) => {
+          if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+          return cb(new Error("CORS origin not allowed"));
+        }
+      : true,
+  })
+);
 app.use(express.json({ limit: "10mb" }));
 
 let connectPromise = null;
@@ -84,5 +98,18 @@ app.use("/api", async (req, res, next) => {
 });
 
 app.use("/api", apiRoutes);
+
+// Global JSON error handler (handles malformed JSON, CORS errors, and uncaught route errors)
+app.use((err, req, res, next) => {
+  if (!err) return next();
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Invalid JSON request body." });
+  }
+  if (err.message === "CORS origin not allowed") {
+    return res.status(403).json({ error: "Origin not allowed by CORS policy." });
+  }
+  console.error("[Express Error]", err);
+  res.status(err.status || 500).json({ error: err.message || "Internal server error." });
+});
 
 module.exports = { app, connectMongoAtlas };

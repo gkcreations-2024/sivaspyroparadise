@@ -2,9 +2,10 @@
   "use strict";
 
   const API_BASE =
-    window.location.protocol === "file:"
+    window.SPP_API_BASE ||
+    (window.location.protocol === "file:"
       ? "http://localhost:5501/api"
-      : `${window.location.origin}/api`;
+      : `${window.location.origin}/api`);
 
   function escapeHtml(val) {
     return String(val == null ? "" : val)
@@ -82,14 +83,19 @@
     }
 
     try {
-      const res = await fetch(`${API_BASE}/storefront`);
-      if (!res.ok) return;
+      const res = await fetch(`${API_BASE}/storefront?_=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        console.warn(`[HomeCarousel] Failed to load products (HTTP ${res.status})`);
+        return;
+      }
       const data = await res.json();
       if (Array.isArray(data.products) && data.products.length > 0) {
         renderCards(track, data.products, data.types);
       }
-    } catch {
-      // Leave empty gracefully if API is unreachable
+    } catch (err) {
+      console.warn("[HomeCarousel] Unable to reach storefront API:", err && err.message ? err.message : err);
     }
   });
 })();

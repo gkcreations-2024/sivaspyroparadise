@@ -2,9 +2,10 @@
   "use strict";
 
   const API_BASE =
-    window.location.protocol === "file:"
+    window.SPP_API_BASE ||
+    (window.location.protocol === "file:"
       ? "http://localhost:5501/api"
-      : `${window.location.origin}/api`;
+      : `${window.location.origin}/api`);
 
   const ANCHOR_BY_TYPE_SLUG = {
     chakkars: "ground-chakkar-section",

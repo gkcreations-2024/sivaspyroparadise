@@ -2,9 +2,10 @@
   "use strict";
 
   const API_BASE =
-    window.location.protocol === "file:"
+    window.SPP_API_BASE ||
+    (window.location.protocol === "file:"
       ? "http://localhost:5501/api"
-      : `${window.location.origin}/api`;
+      : `${window.location.origin}/api`);
 
   function escapeHtml(val) {
     return String(val == null ? "" : val)
@@ -273,12 +274,17 @@
 
   async function loadNewsTicker() {
     try {
-      const res = await fetch(`${API_BASE}/news/public`);
-      if (!res.ok) return;
+      const res = await fetch(`${API_BASE}/news/public?_=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        console.warn(`[NewsTicker] Failed to load news (HTTP ${res.status})`);
+        return;
+      }
       const data = await res.json();
       renderNewsTicker(data.items || []);
-    } catch {
-      // Silently ignore when offline
+    } catch (err) {
+      console.warn("[NewsTicker] Unable to reach news API:", err && err.message ? err.message : err);
     }
   }
 

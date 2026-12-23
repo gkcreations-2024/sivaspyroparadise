@@ -2,9 +2,10 @@
   "use strict";
 
   const API_BASE =
-    window.location.protocol === "file:"
+    window.SPP_API_BASE ||
+    (window.location.protocol === "file:"
       ? "http://localhost:5501/api"
-      : `${window.location.origin}/api`;
+      : `${window.location.origin}/api`);
 
   const TOKEN_KEY = "spp_admin_token_v3";
   const USER_KEY = "spp_admin_user_v3";

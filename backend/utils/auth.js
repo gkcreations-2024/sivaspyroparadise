@@ -1,7 +1,11 @@
 const crypto = require("crypto");
 
 function getSecret() {
-  return process.env.ADMIN_TOKEN_SECRET || "sivapyro-atlas-default-secret";
+  const secret = process.env.ADMIN_TOKEN_SECRET;
+  if (!secret && process.env.NODE_ENV === "production") {
+    console.warn("[Auth] ADMIN_TOKEN_SECRET is not set in production! Set a strong random secret.");
+  }
+  return secret || "sivapyro-atlas-default-secret";
 }
 
 function hashPassword(password) {
