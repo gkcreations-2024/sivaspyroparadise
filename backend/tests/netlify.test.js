@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 // These tests deliberately use no database or production credentials.
-delete process.env.MONGODB_URI;
+process.env.MONGODB_URI = "";
 const { handler } = require("../../netlify/functions/api");
 
 function event(path) {
@@ -62,4 +62,10 @@ test("ticker appears after the visible header and refreshes", async () => {
   items = [];
   await window.refreshSppNewsTicker();
   assert.equal(nodes.has("sppNewsTickerBar"), false);
+});
+
+ test('published redirects do not override the Netlify API function', () => {
+  const rules = fs.readFileSync('frontend/sivapyroparadise/_redirects', 'utf8')
+    .split(/\r?\n/).filter(line => line.trim() && !line.trim().startsWith('#'));
+  assert.equal(rules.some(line => line.trim().startsWith('/api')), false);
 });

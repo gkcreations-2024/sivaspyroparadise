@@ -1,1 +1,1 @@
-/api/*  https://sivapyroparadise.online/api/:splat  200
+# API routing is configured in the root netlify.toml.
