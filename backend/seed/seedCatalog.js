@@ -3,6 +3,7 @@ const Category = require("../models/Category");
 const CrackerType = require("../models/CrackerType");
 const Product = require("../models/Product");
 const Offer = require("../models/Offer");
+const NewsItem = require("../models/NewsItem");
 const AdminConfig = require("../models/AdminConfig");
 const { hashPassword, isProduction } = require("../utils/auth");
 
@@ -37,6 +38,44 @@ async function ensureAdminAndOffer() {
       banner:
         "💥 Diwali Mega Bumper Sale: Flat 80% OFF on all crackers! Direct Sivakasi Factory Rates",
     });
+  }
+
+  const newsCount = await NewsItem.countDocuments();
+  if (newsCount === 0) {
+    await NewsItem.insertMany([
+      {
+        badge: "NOTICE",
+        title: "",
+        text: "Minimum order amount Rs. 2,500 /-",
+        link: "./ordernow.html",
+        active: true,
+        sortOrder: 1,
+      },
+      {
+        badge: "SHIPPING",
+        title: "",
+        text: "Andhra, Kerala, Karnataka orders will close before 15 days",
+        link: "./shipping.html",
+        active: true,
+        sortOrder: 2,
+      },
+      {
+        badge: "SHIPPING",
+        title: "",
+        text: "Other states orders will close before 30 days",
+        link: "./shipping.html",
+        active: true,
+        sortOrder: 3,
+      },
+      {
+        badge: "SHIPPING",
+        title: "",
+        text: "Tamil Nadu orders will close before 5 days",
+        link: "./shipping.html",
+        active: true,
+        sortOrder: 4,
+      },
+    ]);
   }
 }
 
