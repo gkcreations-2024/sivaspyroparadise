@@ -27,6 +27,7 @@ const {
   hashPassword,
   verifyPassword,
   signAdminToken,
+  verifyFirebaseIdToken,
   requireAdmin,
 } = require("../utils/auth");
 const { resetCatalogToSeed, ensureAdminAndOffer } = require("../seed/seedCatalog");
@@ -440,6 +441,27 @@ router.post("/admin/login", checkLoginRateLimit, requireDb, async (req, res) => 
     res.json({ success: true, token, username: cfg.username });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+router.post("/admin/firebase-login", checkLoginRateLimit, requireDb, async (req, res) => {
+  try {
+    const idToken = String(req.body?.idToken || "").trim();
+    if (!idToken) {
+      return res.status(400).json({ error: "Firebase ID token is required." });
+    }
+    const decoded = await verifyFirebaseIdToken(idToken);
+    if (!decoded) {
+      return res.status(401).json({ error: "Invalid or expired Firebase ID token." });
+    }
+    res.json({
+      success: true,
+      token: idToken,
+      username: decoded.email || decoded.sub,
+      authProvider: "firebase",
+    });
+  } catch (err) {
+    res.status(err.statusCode || 401).json({ error: err.message || "Firebase authentication failed." });
   }
 });
 

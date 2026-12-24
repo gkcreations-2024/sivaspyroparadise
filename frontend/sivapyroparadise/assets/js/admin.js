@@ -52,7 +52,18 @@
       { "Content-Type": "application/json" },
       options.headers || {}
     );
-    const token = getToken();
+    let token = getToken();
+    if (window.sppFirebaseAuth && path !== "/admin/login" && path !== "/admin/firebase-login") {
+      try {
+        const fbToken = await window.sppFirebaseAuth.getFreshToken();
+        if (fbToken) {
+          token = fbToken;
+          sessionStorage.setItem(TOKEN_KEY, fbToken);
+        }
+      } catch {
+        // Fall back to stored token
+      }
+    }
     if (token) headers.Authorization = `Bearer ${token}`;
 
     const res = await fetch(`${API_BASE}${path}`, {
@@ -60,7 +71,7 @@
       headers,
     });
     const data = await res.json().catch(() => ({}));
-    if (res.status === 401 && path !== "/admin/login") {
+    if (res.status === 401 && path !== "/admin/login" && path !== "/admin/firebase-login") {
       clearSession();
       renderAuth();
       throw new Error("Session expired. Please sign in again.");
@@ -232,7 +243,8 @@
   async function renderAuth() {
     const authed = Boolean(getToken());
     const hintUser = sessionStorage.getItem(USER_KEY) || "admin";
-    document.getElementById("hintUsername").textContent = hintUser;
+    const hintEl = document.getElementById("hintUsername");
+    if (hintEl) hintEl.textContent = hintUser;
     document.getElementById("loginView").classList.toggle("hidden", authed);
     document.getElementById("adminShell").classList.toggle("hidden", !authed);
 
@@ -263,22 +275,60 @@
       const password = passInput.value;
       const err = document.getElementById("loginError");
       try {
-        const res = await apiFetch("/admin/login", {
-          method: "POST",
-          body: JSON.stringify({ username, password }),
-        });
+        let res;
+        if (username.includes("@") && window.sppFirebaseAuth) {
+          const fb = await window.sppFirebaseAuth.signInWithEmail(username, password);
+          res = await apiFetch("/admin/firebase-login", {
+            method: "POST",
+            body: JSON.stringify({ idToken: fb.idToken }),
+          });
+        } else {
+          res = await apiFetch("/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          });
+        }
         err.classList.add("hidden");
         setSession(res.token, res.username);
         passInput.value = "";
         await renderAuth();
         showToast("Signed in & synced with MongoDB Atlas", "success");
       } catch (ex) {
-        err.textContent = ex.message || "Invalid username or password.";
+        err.textContent = ex.message || "Invalid credentials.";
         err.classList.remove("hidden");
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    const googleBtn = document.getElementById("googleLoginBtn");
+    if (googleBtn) {
+      googleBtn.addEventListener("click", async () => {
+        const err = document.getElementById("loginError");
+        if (!window.sppFirebaseAuth) {
+          err.textContent = "Firebase SDK is not loaded. Please refresh and try again.";
+          err.classList.remove("hidden");
+          return;
+        }
+        try {
+          const fb = await window.sppFirebaseAuth.signInWithGoogle();
+          const res = await apiFetch("/admin/firebase-login", {
+            method: "POST",
+            body: JSON.stringify({ idToken: fb.idToken }),
+          });
+          err.classList.add("hidden");
+          setSession(res.token, res.username);
+          await renderAuth();
+          showToast("Signed in with Google (Firebase)", "success");
+        } catch (ex) {
+          err.textContent = ex.message || "Google sign-in failed.";
+          err.classList.remove("hidden");
+        }
+      });
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (window.sppFirebaseAuth) {
+        await window.sppFirebaseAuth.signOut();
+      }
       clearSession();
       renderAuth();
       showToast("Signed out");
